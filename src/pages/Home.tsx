@@ -74,7 +74,7 @@ const Home = () => {
               Building Stronger Local Economies Through Strategy, Research & Community Investment
             </h1>
             <p className="mt-8 text-base text-muted-foreground leading-relaxed max-w-md animate-fade-up animation-delay-400">
-              Working with cities, nonprofits, and institutions to design initiatives that expand opportunity and strengthen neighborhood economies.
+              Working with cities, nonprofits, and institutions to design initiatives that expand opportunity and strengthen local economies.
             </p>
             <div className="mt-12 flex flex-wrap gap-6 animate-fade-up animation-delay-600">
               <Link
