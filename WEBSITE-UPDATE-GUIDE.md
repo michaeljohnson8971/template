@@ -134,11 +134,11 @@ Uses `src/assets/community-engagement.jpg`.
 ### Hero Section
 | Item | Current Value |
 |------|---------------|
-| Headline | `How We Work` |
+| Headline | `Turning Complex Challenges Into Fundable Projects` |
 | Hero image | `src/assets/community-planning.jpg` |
 
 ### Service Areas
-Edit the `services` array. Four categories, each with `title` and `items`.
+Edit the `services` array. The four capability areas cover climate finance and energy transition; infrastructure, real estate, and capital planning; economic development and community investment; and applied research and project advisory.
 
 ### Engagement Models
 Edit the `engagementModels` array. Each has `title` and `description`.
@@ -154,43 +154,14 @@ Edit the `clientTypes` array. Each has a `category` and `items`.
 | Item | Current Value |
 |------|---------------|
 | Contact email | `hello@dablstudio.com` |
-| Inquiry types | `inquiryTypes` array |
-| Referral sources | `referralSources` array |
-| Backend | Power Automate webhook (see [integration section](#power-automate-integration)) |
+| Form configuration | `FORM_EMBED_URL` in `src/pages/Services.tsx` |
+| Supported providers | Microsoft Forms and Google Forms |
+| Fallback | Email contact card when no embed URL is configured |
 
 ---
 
-## Services Two Page
-**File:** `src/pages/ServicesTwo.tsx`
-**Route:** `/services-two`
-**Status:** ⚠️ **UNPUBLISHED** — not in the nav, accessible only via direct URL.
-
-This page has tailored service positioning and an **embedded form** (iframe) compatible with **Microsoft Forms** or **Google Forms**.
-
-### How to Activate the Contact Form
-
-Edit `src/pages/ServicesTwo.tsx` and set the `FORM_EMBED_URL` constant:
-
-```typescript
-const FORM_EMBED_URL = "YOUR_FORM_URL_HERE";
-```
-
-**Microsoft Forms:**
-1. Go to [forms.office.com](https://forms.office.com) → open your form → Share → Embed
-2. Copy the `src` URL from the iframe code
-3. Paste it as `FORM_EMBED_URL`
-
-**Google Forms:**
-1. Go to [docs.google.com/forms](https://docs.google.com/forms) → open your form → Send → `<>` Embed
-2. Copy the `src` URL from the iframe code
-3. Paste it as `FORM_EMBED_URL`
-
-The page auto-detects the form platform and adjusts iframe height accordingly. A loading spinner shows while the form loads, and a fallback "email us" card displays when no URL is configured.
-
-### Services Content
-Edit the locally defined `services`, `engagementModels`, `methodology`, and `clientTypes` arrays in `src/pages/ServicesTwo.tsx`. Keep the capability copy aligned with DABL Studio's climate, energy, infrastructure, finance, and economic-development advisory work.
-
-The four capability areas cover climate finance and energy transition; infrastructure, real estate, and capital planning; economic development and community investment; and applied research and project advisory.
+## Legacy Services Two URL
+`/services-two` redirects to the updated Services page at `/services`. The service content and embedded-form configuration now live in `src/pages/Services.tsx`.
 
 ---
 

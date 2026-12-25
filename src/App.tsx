@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Header } from "./components";
 import { Footer } from "./components";
-import { Home, About, Services, ServicesTwo, SelectedWork, Portfolio, NotFound } from "./pages";
+import { Home, About, Services, SelectedWork, Portfolio, NotFound } from "./pages";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -32,7 +32,7 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/work" element={<SelectedWork />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/services-two" element={<ServicesTwo />} />
+          <Route path="/services-two" element={<Navigate to="/services" replace />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

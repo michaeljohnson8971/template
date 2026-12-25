@@ -58,7 +58,7 @@ const clientTypes = [
  */
 const FORM_EMBED_URL = "";
 
-const ServicesTwo = () => {
+const Services = () => {
   const location = useLocation();
   const [formLoaded, setFormLoaded] = useState(false);
 
@@ -275,4 +275,4 @@ const ServicesTwo = () => {
   );
 };
 
-export default ServicesTwo;
+export default Services;
