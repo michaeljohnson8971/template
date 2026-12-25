@@ -92,7 +92,7 @@ Edit the `experiences` array. Each object has `title` and `description`.
 | Item | Current Value |
 |------|---------------|
 | Heading | `Every Project Starts With a Conversation` |
-| Response time note | `We typically respond within 1–2 business days.` |
+| Response time note | `We typically respond within 5–7 business days.` |
 
 ---
 

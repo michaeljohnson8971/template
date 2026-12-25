@@ -255,7 +255,7 @@ const Services = () => {
               </a>
             </p>
             <p className="text-muted-foreground/50 text-xs text-center mb-16 font-mono tracking-wide">
-              We typically respond within 1–2 business days.
+              We typically respond within 5–7 business days.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-6">

@@ -206,7 +206,7 @@ const Home = () => {
             If you are developing an initiative, conducting research, or exploring a new economic development strategy, we welcome the opportunity to collaborate.
           </p>
           <p className="text-primary-foreground/30 text-xs mb-14 font-mono tracking-wide">
-            We typically respond within 1–2 business days.
+            We typically respond within 5–7 business days.
           </p>
           <Link
             to="/services#contact"

@@ -224,7 +224,7 @@ const ServicesTwo = () => {
               </a>
             </p>
             <p className="text-muted-foreground/50 text-sm text-center mb-14">
-              We typically respond within 1–2 business days.
+              We typically respond within 5–7 business days.
             </p>
 
             {FORM_EMBED_URL ? (
