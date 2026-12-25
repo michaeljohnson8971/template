@@ -1,6 +1,6 @@
 # DABL Studio — Website Update Guide
 
-This guide maps every placeholder and editable content item across the site, organized by page. Use it to quickly find and update text, images, links, and configuration.
+This guide describes the current site structure and points to the source files for its content, routes, assets, and deployment. Check the rendered page as well as its data when making changes.
 
 ---
 
@@ -10,12 +10,13 @@ This guide maps every placeholder and editable content item across the site, org
 2. [Home Page](#home-page)
 3. [About Page](#about-page)
 4. [Services Page](#services-page)
-5. [Services Two Page (unpublished)](#services-two-page)
+5. [Routes and Navigation](#routes-and-navigation)
 6. [Selected Work Page](#selected-work-page)
-7. [Portfolio Page (unpublished)](#portfolio-page)
+7. [Portfolio Page](#portfolio-page)
 8. [Images & Assets](#images--assets)
 9. [SEO & Anti-AI Scraping](#seo--anti-ai-scraping)
-10. [Power Automate Integration](#power-automate-integration)
+10. [Deployment](#deployment)
+11. [Content Update Checklist](#content-update-checklist)
 
 ---
 
@@ -27,13 +28,13 @@ This guide maps every placeholder and editable content item across the site, org
 | Item | Current Value |
 |------|---------------|
 | Page title | `DABL Studio \| Economic Development Strategy & Consulting` |
-| Meta description | DABL Studio's economic development consultancy description, retained as-is |
+| Meta description | `DABL Studio is an economic development consultancy working with cities, nonprofits, and institutions to design initiatives that expand opportunity and strengthen neighborhood economies.` |
 | Keywords | Existing Chicago policy, planning, equity, economic development, and community investment terms, plus climate policy, climate finance, energy transition, just transition strategy, and climate resilience advisory |
 | Anti-AI meta tags | `noai`, `noimageai`, GPTBot/CCBot/Google-Extended blocked |
 | OG URL | `https://dablstudio.com/` |
 | OG image | `https://dablstudio.com/og-image-ds.png` (`public/og-image-ds.png`) |
 | Canonical URL | `https://dablstudio.com/` |
-| JSON-LD | `ProfessionalService` schema with Chicago geo-targeting + `WebSite` schema |
+| JSON-LD | `ProfessionalService` schema with Chicago and United States service areas, plus `WebSite` schema; `sameAs` is currently empty |
 
 **To update:** Edit the values directly in `index.html`. Keep social-preview metadata in this static file and point it to a PNG in `public/` using an absolute HTTPS URL (recommended image size: 1200×630px).
 
@@ -44,10 +45,11 @@ This guide maps every placeholder and editable content item across the site, org
 
 | Item | Current Value |
 |------|---------------|
-| Brand name | `DABL` / `Studio` |
-| Nav items | `Home`, `About`, `Services` |
+| Brand | `DABL_STUDIO` |
+| Nav links | `Home`, `About`, `Work & Services` |
+| Contact link | `/services#contact` |
 
-**To update:** Edit the `navItems` array or the brand text. Note: "Selected Work" and "Services Two" are intentionally **not** in the nav.
+**To update:** Edit the `navItems` array or brand text. Selected Work and Portfolio are not in the header navigation. Home and Services link to Selected Work; Portfolio is accessible directly at `/portfolio`.
 
 ---
 
@@ -56,13 +58,13 @@ This guide maps every placeholder and editable content item across the site, org
 
 | Item | Current Value |
 |------|---------------|
-| Brand name | `DABL Studio` |
-| Tagline | `Economic development consultancy working with cities...` |
+| Brand name | `DABL_STUDIO` |
+| Tagline | `Economic development consultancy working with cities, nonprofits, and institutions to build stronger local economies.` |
 | Email | `hello@dablstudio.com` |
-| LinkedIn URL | `https://linkedin.com` ⚠️ **PLACEHOLDER — not a real profile link** |
-| Privacy Policy | Static text, not linked ⚠️ **PLACEHOLDER** |
+| LinkedIn URL | `https://www.linkedin.com/in/michaelleejohnson19/` |
+| Navigation links | Home, About, Work & Services, Contact |
 
-**To update:** Replace the LinkedIn `href` with your actual profile URL. Add a real link to the Privacy Policy text.
+There is currently no Privacy Policy link in the footer.
 
 ---
 
@@ -72,21 +74,22 @@ This guide maps every placeholder and editable content item across the site, org
 ### Hero Section
 | Item | Current Value |
 |------|---------------|
-| Hero image | `src/assets/hero-cityscape.jpg` (imported) |
-| Headline | `Building Stronger Local Economies...` |
-| Subheadline | `Economic development consultancy working with cities...` |
-| CTA button text | `Let's Talk` → links to `/services#contact` |
-| Secondary CTA text | `View Work & Services` → links to `/services` |
+| Hero image | `src/assets/hero-cityscape.jpg` (shown differently on desktop and mobile) |
+| Headline | `Building Stronger Local Economies Through Strategy, Research & Community Investment` |
+| Subheadline | `Working with cities, nonprofits, and institutions to design initiatives that expand opportunity and strengthen local economies.` |
+| Primary CTA | `Get in Touch` → `/services#contact` |
+| Secondary CTA | `View Services` → `/services` |
 
-### Value Pillars
-Edit the `valuePillars` array. Each object has `title` and `description`.
+### Value Strip
+The three value-strip items (Strategy, Analysis, Implementation) are defined inline in the component.
 
 ### Areas of Work
 Edit the `expertise` array. Each object has `title`, `description`, and `items` (bullet list).
 
 ### Selected Experience
 Edit the `experiences` array. Each object has `title` and `description`.
-- **"Selected Work" heading** is a clickable link to `/work` with hover arrow effect.
+- Each project row links to its matching project on `/work`.
+- The separate **View All** link opens `/work`; the "Selected Work" heading itself is not a link.
 
 ### Bottom CTA
 | Item | Current Value |
@@ -102,14 +105,17 @@ Edit the `experiences` array. Each object has `title` and `description`.
 ### Hero Section
 | Item | Current Value |
 |------|---------------|
-| Headline | `The Work Behind the Work` |
-| Description | About DABL Studio's approach |
+| Headline | `The Person Behind the Work` |
+| Description | Founder introduction and professional background |
 
 ### Bio / Founder Section
 | Item | Current Value |
 |------|---------------|
 | Profile photo | `src/assets/about-profile.jpg` |
-| Bio paragraphs | 3 paragraphs of founder text |
+| Founder introduction | Two paragraphs |
+
+### DABL Studio Overview
+Three paragraphs appear after the founder hero and before credentials.
 
 ### Credentials
 Edit the `credentials` array. Three categories:
@@ -117,14 +123,7 @@ Edit the `credentials` array. Three categories:
 - **Professional Background** — experience items
 - **Sector Experience** — sector items
 
-### DABL Studio Section
-Positioned below credentials. Contains company overview paragraphs.
-
-### Values
-Edit the `values` array. Each object has `title` and `description`.
-
-### Values Image
-Uses `src/assets/community-engagement.jpg`.
+The file also declares a `values` array, but the current page does not render it. Editing that array alone will not change the visible page.
 
 ---
 
@@ -156,33 +155,46 @@ Edit the `clientTypes` array. Each has a `category` and `items`.
 | Contact email | `hello@dablstudio.com` |
 | Form configuration | `FORM_EMBED_URL` in `src/pages/Services.tsx` |
 | Supported providers | Microsoft Forms and Google Forms |
-| Fallback | Email contact card when no embed URL is configured |
+| Current state | The URL is empty, so the page displays “Form Coming Soon” and an email link |
+| Response time | `5–7 business days` |
 
 ---
 
-## Legacy Services Two URL
-`/services-two` redirects to the updated Services page at `/services`. The service content and embedded-form configuration now live in `src/pages/Services.tsx`.
+## Routes and Navigation
+**Route configuration:** `src/App.tsx`
+
+| Route | Page | Availability |
+|-------|------|--------------|
+| `/` | Home | Header and footer |
+| `/home` | Redirect | Redirects to `/` |
+| `/about` | About | Header and footer |
+| `/services` | Current Services page | Header and footer, labeled “Work & Services” |
+| `/work` | Selected Work | Linked from Home project rows and Services |
+| `/portfolio` | Portfolio | Direct route; not in header/footer navigation |
+| `/services-two` | Redirect | Redirects to `/services` |
+
+`src/pages/Services.tsx` is the current Services page. `src/pages/Services_archive.tsx` is not exported or routed; changes there do not update the live page.
 
 ---
 
 ## Selected Work Page
 **File:** `src/pages/SelectedWork.tsx`
 **Route:** `/work`
-**Status:** ✅ **LIVE** — accessible via the "Selected Work" link on the Home page and "See Clients' Projects" on the Services page. **Not in the nav.**
+**Status:** Live — linked from Home project rows and the “See Clients' Projects” link on Services. It is not in the header navigation.
 
 ### Project Data
-Edit the `projects` array. Each project object has:
+The page currently displays five text-based projects. Edit the `projects` array. Each project object has:
 
 | Field | Description |
 |-------|-------------|
 | `title` | Project name |
 | `client` | Client/partner name |
-| `year` | Year completed |
+| `year` | Year or date range shown |
 | `category` | Category tag |
 | `description` | Project summary paragraph |
 | `outcomes` | Array of key outcome bullet points |
 
-Projects display in alternating left/right layouts with image placeholders.
+Projects use a consistent two-column text layout for project details and outcomes. There are no project images or image placeholders on this page.
 
 ### Bottom CTA
 | Item | Current Value |
@@ -197,29 +209,24 @@ Projects display in alternating left/right layouts with image placeholders.
 **Route:** `/portfolio`
 **Status:** Directly accessible by URL; not included in the site navigation.
 
-The `projects` array contains professional engagements and clearly labeled graduate projects. Each entry includes its project type, client or context, year, category, description, outcomes, and symbolic image alt text. Graduate proposals and modeled savings are identified as such; do not present them as completed client work or realized results.
+The `projects` array contains professional engagements and clearly labeled graduate projects. Each entry includes its project type, client or context, year, category, description, outcomes, image path, and image alt text. Graduate proposals and modeled savings are identified as such; do not present them as completed client work or realized results.
 
-The page uses simple vector illustrations in `public/portfolio/` as temporary project-image placeholders. Replace them with approved project imagery when available.
+The page uses simple vector illustrations in `public/portfolio/` as project imagery. Replace them only with approved project imagery. The category labels are display-only; they do not filter projects.
 
 ---
 
 ## Images & Assets
 
-### Current images in `src/assets/`:
+### Raster images currently used by pages
 | File | Used In | Description |
 |------|---------|-------------|
-| `hero-cityscape.jpg` | Home hero | Main homepage background |
-| `about-profile.jpg` | About bio section | Founder/team photo |
-| `community-engagement.jpg` | About values section | Community photo |
-| `community-planning.jpg` | Services hero | Planning session photo |
+| `hero-cityscape.jpg` | Home hero | Chicago skyline |
+| `about-profile.jpg` | About hero | Founder portrait (shown at large screen sizes) |
+| `community-planning.jpg` | Services hero | Community planning session |
 
-### Placeholder images needing replacement:
-| Location | Current Value |
-|----------|---------------|
-| Services — Client Types (×4) | `/placeholder.svg` |
-| Selected Work — Project images (×4) | Grey `bg-muted` placeholder divs |
-| Portfolio — Project illustrations | `public/portfolio/*.svg` symbolic placeholders |
-| OG/social share image | `public/og-image-ds.png` (referenced by an absolute HTTPS URL in `index.html`) |
+Portfolio uses six symbolic SVG placeholder illustrations in `public/portfolio/`: `climate-finance.svg`, `energy-transition.svg`, `small-business.svg`, `civic-strategy.svg`, `housing-development.svg`, and `neighborhood-planning.svg`. There are no image placeholders on Services or Selected Work.
+
+The static social-preview image is `public/og-image-ds.png`, referenced by an absolute HTTPS URL in `index.html`.
 
 ---
 
@@ -237,51 +244,29 @@ The page uses simple vector illustrations in `public/portfolio/` as temporary pr
 
 **Allowed bots:** Googlebot, Bingbot, Slurp, DuckDuckBot, Yandex, Twitterbot, facebookexternalhit, LinkedInBot, Slackbot, WhatsApp
 
-**Blocked AI crawlers:** GPTBot, ChatGPT-User, CCBot, Google-Extended, anthropic-ai, ClaudeBot, Claude-Web, cohere-ai, Bytespider, PerplexityBot, Applebot-Extended, FacebookBot, Meta-ExternalAgent, omgili, Diffbot, img2dataset, Amazonbot
+**Disallowed AI crawlers:** GPTBot, ChatGPT-User, CCBot, Google-Extended, anthropic-ai, ClaudeBot, Claude-Web, cohere-ai, Bytespider, PerplexityBot, Applebot-Extended, FacebookBot, Meta-ExternalAgent, omgili, Diffbot, img2dataset, Amazonbot
 
-**Blocked scrapers:** SemrushBot, AhrefsBot, MJ12bot, DotBot, PetalBot
+**Disallowed scrapers:** SemrushBot, AhrefsBot, MJ12bot, DotBot, PetalBot
+
+`robots.txt` provides crawl directives for compliant bots; it is not access control and cannot guarantee that a bot will comply.
 
 ### To add new pages to sitemap:
-Edit `public/sitemap.xml` and add a new `<url>` entry.
+Register the route in `src/App.tsx`, make the page reachable as appropriate, and add its canonical public URL to `public/sitemap.xml`. The `/services-two` redirect is not a separate sitemap page.
 
 ---
 
-## Power Automate Integration
-**File:** `src/pages/Services.tsx`
+## Deployment
+**Workflow:** `.github/workflows/deploy.yml`
 
-```typescript
-const POWER_AUTOMATE_WEBHOOK_URL = "";
-```
-
-**To activate:**
-1. Create a Power Automate flow with a "When an HTTP request is received" trigger
-2. Copy the HTTP POST URL from the trigger
-3. Paste it as the value of `POWER_AUTOMATE_WEBHOOK_URL`
-
-The form sends this JSON payload:
-```json
-{
-  "name": "string",
-  "email": "string",
-  "phone": "string | null",
-  "organization": "string",
-  "inquiryType": "string | null",
-  "referralSource": "string | null",
-  "message": "string",
-  "submittedAt": "ISO 8601 datetime"
-}
-```
+Pushing to `main` starts the GitHub Actions workflow. It sets up Node.js 20, runs `npm ci` and `npm run build`, then deploys the `dist/` directory to GitHub Pages. For `npm ci` to succeed, `package.json` and `package-lock.json` must stay in sync. The current lockfile lacks entries for the declared `@lovable.dev/vite-plugin-dev-server-bridge` and `@lovable.dev/vite-plugin-hmr-gate` dependencies, so the workflow's dependency-install step currently needs the lockfile corrected before deployment can complete.
 
 ---
 
-## Quick Checklist
+## Content Update Checklist
 
-- [ ] Replace LinkedIn placeholder URL in Footer
-- [ ] Add Privacy Policy link in Footer
-- [ ] Replace 4× Client Types placeholder images (Services page)
-- [ ] Replace 4× Selected Work project image placeholders
-- [ ] Add Power Automate webhook URL (Services page)
-- [ ] Add Microsoft Forms / Google Forms URL (Services Two page)
-- [ ] Review all bio/description text for accuracy
-- [ ] Update canonical URL if not using `dablstudio.com`
-- [ ] Update `sameAs` array in JSON-LD with real social media URLs
+- [ ] Verify claims, dates, client names, and outcomes before publishing.
+- [ ] If configuring the Services contact form, set `FORM_EMBED_URL` in `src/pages/Services.tsx` to the provider's embed URL and test the rendered form. Leave it empty to show the email fallback.
+- [ ] Use approved project imagery and accurate alt text when replacing Portfolio SVGs.
+- [ ] Keep social-preview metadata in static `index.html`; use an absolute HTTPS URL to a PNG in `public/`.
+- [ ] When adding a page, update its route, navigation links if needed, and `public/sitemap.xml`.
+- [ ] Run the production build and confirm the GitHub Actions deployment succeeds.
