@@ -27,15 +27,15 @@ This guide maps every placeholder and editable content item across the site, org
 | Item | Current Value |
 |------|---------------|
 | Page title | `DABL Studio \| Economic Development Strategy & Consulting` |
-| Meta description | `DABL Studio is an economic development consultancy...` |
-| Keywords | Chicago policy research, urban planning, corridor planning, community wealth building, racial equality, equity, reparations, environmental planning, energy policy, renewables, municipal bonds + 15 more |
+| Meta description | DABL Studio's economic development consultancy description, retained as-is |
+| Keywords | Existing Chicago policy, planning, equity, economic development, and community investment terms, plus climate policy, climate finance, energy transition, just transition strategy, and climate resilience advisory |
 | Anti-AI meta tags | `noai`, `noimageai`, GPTBot/CCBot/Google-Extended blocked |
 | OG URL | `https://dablstudio.com/` |
-| OG image | `https://dablstudio.com/og-image.png` ⚠️ **PLACEHOLDER — file does not exist yet** |
+| OG image | `https://dablstudio.com/og-image-ds.png` (`public/og-image-ds.png`) |
 | Canonical URL | `https://dablstudio.com/` |
 | JSON-LD | `ProfessionalService` schema with Chicago geo-targeting + `WebSite` schema |
 
-**To update:** Edit the values directly in `index.html`. Create/upload an `og-image.png` to the `public/` folder (recommended 1200×630px).
+**To update:** Edit the values directly in `index.html`. Keep social-preview metadata in this static file and point it to a PNG in `public/` using an absolute HTTPS URL (recommended image size: 1200×630px).
 
 ---
 
@@ -221,9 +221,11 @@ Projects display in alternating left/right layouts with image placeholders.
 
 ## Portfolio Page
 **File:** `src/pages/portfolio/Portfolio.tsx`
-**Status:** ⚠️ **UNPUBLISHED** — has a route file but may overlap with Selected Work page.
+**Status:** ⚠️ **UNPUBLISHED** — the component exists but is not currently routed in `src/App.tsx`.
 
-See the `projects` array for editable data. Structure is similar to Selected Work but includes category filter tags.
+The `projects` array contains professional engagements and clearly labeled graduate projects. Each entry includes its project type, client or context, year, category, description, outcomes, and symbolic image alt text. Graduate proposals and modeled savings are identified as such; do not present them as completed client work or realized results.
+
+The page uses simple vector illustrations in `public/portfolio/` as temporary project-image placeholders. Replace them with approved project imagery when available.
 
 ---
 
@@ -242,7 +244,8 @@ See the `projects` array for editable data. Structure is similar to Selected Wor
 |----------|---------------|
 | Services — Client Types (×4) | `/placeholder.svg` |
 | Selected Work — Project images (×4) | Grey `bg-muted` placeholder divs |
-| OG/social share image | `og-image.png` (doesn't exist yet) |
+| Portfolio — Project illustrations | `public/portfolio/*.svg` symbolic placeholders |
+| OG/social share image | `public/og-image-ds.png` (referenced by an absolute HTTPS URL in `index.html`) |
 
 ---
 
@@ -303,7 +306,6 @@ The form sends this JSON payload:
 - [ ] Add Privacy Policy link in Footer
 - [ ] Replace 4× Client Types placeholder images (Services page)
 - [ ] Replace 4× Selected Work project image placeholders
-- [ ] Create and upload `og-image.png` (1200×630px)
 - [ ] Add Power Automate webhook URL (Services page)
 - [ ] Add Microsoft Forms / Google Forms URL (Services Two page)
 - [ ] Review all bio/description text for accuracy
