@@ -147,7 +147,7 @@ Edit the `engagementModels` array. Each has `title` and `description`.
 Edit the `methodology` array. Each has `step`, `title`, and `description`.
 
 ### Client Types
-Edit the `clientTypes` array. Each has `category`, `image` (⚠️ all use `/placeholder.svg`), and `items`.
+Edit the `clientTypes` array. Each has a `category` and `items`.
 - **"See Clients' Projects"** link at bottom → navigates to `/work`
 
 ### Contact Form
@@ -165,7 +165,7 @@ Edit the `clientTypes` array. Each has `category`, `image` (⚠️ all use `/pla
 **Route:** `/services-two`
 **Status:** ⚠️ **UNPUBLISHED** — not in the nav, accessible only via direct URL.
 
-This is a duplicate of the Services page with the contact section replaced by an **embedded form** (iframe) compatible with **Microsoft Forms** or **Google Forms**.
+This page has tailored service positioning and an **embedded form** (iframe) compatible with **Microsoft Forms** or **Google Forms**.
 
 ### How to Activate the Contact Form
 
@@ -187,8 +187,10 @@ const FORM_EMBED_URL = "YOUR_FORM_URL_HERE";
 
 The page auto-detects the form platform and adjusts iframe height accordingly. A loading spinner shows while the form loads, and a fallback "email us" card displays when no URL is configured.
 
-### All Other Sections
-Identical to the main Services page. Edit the same arrays (`services`, `engagementModels`, `methodology`, `clientTypes`) — these are defined locally in the file.
+### Services Content
+Edit the locally defined `services`, `engagementModels`, `methodology`, and `clientTypes` arrays in `src/pages/ServicesTwo.tsx`. Keep the capability copy aligned with DABL Studio's climate, energy, infrastructure, finance, and economic-development advisory work.
+
+The four capability areas cover climate finance and energy transition; infrastructure, real estate, and capital planning; economic development and community investment; and applied research and project advisory.
 
 ---
 
@@ -221,7 +223,8 @@ Projects display in alternating left/right layouts with image placeholders.
 
 ## Portfolio Page
 **File:** `src/pages/portfolio/Portfolio.tsx`
-**Status:** ⚠️ **UNPUBLISHED** — the component exists but is not currently routed in `src/App.tsx`.
+**Route:** `/portfolio`
+**Status:** Directly accessible by URL; not included in the site navigation.
 
 The `projects` array contains professional engagements and clearly labeled graduate projects. Each entry includes its project type, client or context, year, category, description, outcomes, and symbolic image alt text. Graduate proposals and modeled savings are identified as such; do not present them as completed client work or realized results.
 
@@ -255,7 +258,7 @@ The page uses simple vector illustrations in `public/portfolio/` as temporary pr
 | File | Purpose |
 |------|---------|
 | `index.html` | Meta tags, JSON-LD structured data, keywords |
-| `public/sitemap.xml` | XML sitemap with all 4 pages (home, about, services, work) |
+| `public/sitemap.xml` | XML sitemap with the home, about, services, work, and portfolio pages |
 | `public/robots.txt` | Bot access rules |
 
 ### robots.txt Configuration

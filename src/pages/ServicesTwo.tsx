@@ -5,41 +5,41 @@ import communityImg from "@/assets/community-planning.jpg";
 
 const services = [
   {
-    title: "Economic Development Strategy",
-    items: ["Economic development planning", "Investment strategy development", "District revitalization frameworks", "Program design"],
+    title: "Climate Finance & Energy Transition",
+    items: ["Climate adaptation and municipal finance", "Energy policy and just-transition research", "Renewable energy and green-transition analysis", "Community retrofit-financing strategies"],
   },
   {
-    title: "Research & Market Analysis",
-    items: ["Economic landscape analysis", "Small business ecosystem research", "Policy analysis", "Program evaluation"],
+    title: "Infrastructure, Real Estate & Capital Planning",
+    items: ["Market and site feasibility", "Infrastructure and capital planning", "Public-finance and investment options", "Real estate development strategy"],
   },
   {
-    title: "Community Engagement & Participatory Planning",
-    items: ["Stakeholder workshops", "Community dialogues", "Participatory research", "Collaborative planning"],
+    title: "Economic Development & Community Investment",
+    items: ["Economic development and neighborhood investment", "Small-business ecosystem analysis", "Cross-sector investment strategies", "Program and initiative design"],
   },
   {
-    title: "Strategic Advisory",
-    items: ["Initiative design", "Partnership development", "Implementation strategy", "Institutional collaboration"],
+    title: "Applied Research & Project Advisory",
+    items: ["Policy and regulatory analysis", "Financial and operational modeling", "Spatial, economic, and market analysis", "Program design and implementation planning"],
   },
 ];
 
 const methodology = [
-  { icon: Search, step: "01", title: "Discovery", description: "Stakeholder interviews and institutional landscape analysis to understand context, relationships, and opportunity." },
-  { icon: BarChart3, step: "02", title: "Research", description: "Market analysis and economic ecosystem mapping to build an evidence base for strategic decisions." },
-  { icon: Lightbulb, step: "03", title: "Strategy Development", description: "Actionable recommendations and program design grounded in research findings and stakeholder priorities." },
-  { icon: Users, step: "04", title: "Implementation", description: "Partnership development and program launch support to move from strategy to sustained action." },
+  { icon: Search, step: "01", title: "Discovery & Scoping", description: "Clarify objectives, decision needs, stakeholders, constraints, and deliverables; establish the workplan and engagement approach." },
+  { icon: BarChart3, step: "02", title: "Research & Feasibility", description: "Integrate market, site, economic, spatial, policy, and regulatory analysis to identify needs, constraints, and feasible paths." },
+  { icon: Lightbulb, step: "03", title: "Finance & Strategy", description: "Evaluate investment scenarios and develop financing, capital-planning, policy, or program recommendations grounded in the analysis." },
+  { icon: Users, step: "04", title: "Engagement & Delivery", description: "Align partners through interviews, power mapping, and co-design; deliver clear findings, implementation plans, and next steps." },
 ];
 
 const engagementModels = [
-  { icon: Briefcase, title: "Project-Based", description: "Defined scope engagements — from strategic plans and market studies to program design. Ideal for initiatives with clear deliverables and timelines." },
-  { icon: RefreshCw, title: "Retainer", description: "Ongoing advisory support for organizations managing multiple economic development priorities. Flexible hours with consistent availability." },
-  { icon: MessageSquare, title: "Advisory", description: "Focused strategic guidance on specific questions — initiative design, partnership positioning, or policy framing. Efficient and targeted." },
+  { icon: Briefcase, title: "Project-Based", description: "Defined engagements for feasibility studies, climate-finance strategies, capital plans, policy analysis, or program design—with clear deliverables and timelines." },
+  { icon: RefreshCw, title: "Retainer", description: "Ongoing senior advisory for organizations coordinating capital, policy, and cross-sector initiatives as priorities evolve." },
+  { icon: MessageSquare, title: "Advisory", description: "Focused guidance on project origination, financing options, policy and regulatory strategy, or partnership alignment." },
 ];
 
 const clientTypes = [
-  { category: "Local Governments", image: "/placeholder.svg", items: ["Planning departments", "Economic development departments", "Mayoral initiatives"] },
-  { category: "Community Development Organizations", image: "/placeholder.svg", items: ["Community development corporations", "Neighborhood organizations", "Housing organizations"] },
-  { category: "Philanthropy & Research Institutions", image: "/placeholder.svg", items: ["Foundations", "Universities", "Policy institutes"] },
-  { category: "Private Sector & Development", image: "/placeholder.svg", items: ["Real estate developers", "Economic impact analysts", "Incentives navigation"] },
+  { category: "Public Agencies", items: ["Municipal planning and development teams", "Federal and state agencies", "Mayoral and cross-department initiatives"] },
+  { category: "Financial Institutions & Capital Partners", items: ["Financial institutions", "Public-finance stakeholders", "Private and community investment partners"] },
+  { category: "Universities & Policy Organizations", items: ["Universities and research centers", "Policy institutes and think tanks", "Philanthropic organizations"] },
+  { category: "Developers & Community Partners", items: ["Real estate and infrastructure developers", "Community development organizations", "Neighborhood and housing organizations"] },
 ];
 
 /**
@@ -81,12 +81,12 @@ const ServicesTwo = () => {
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-4">Work & Services</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-4">Climate, Energy & Development Advisory</p>
               <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-4">
-                How We Work
+                Turning Complex Challenges Into Fundable Projects
               </h1>
               <p className="text-muted-foreground text-base leading-relaxed">
-                We provide strategic consulting across economic development, community investment, small business ecosystems, and policy — from initial research through implementation support.
+                DABL Studio advises public agencies, financial institutions, universities, developers, and community organizations on climate, energy, infrastructure, and economic development. We connect policy and market research with project feasibility, capital strategy, financial analysis, and stakeholder engagement to move ideas toward fundable, community-centered investment.
               </p>
             </div>
             <div className="hidden lg:block">
@@ -105,7 +105,7 @@ const ServicesTwo = () => {
         <div className="container mx-auto px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-4">Consulting Services</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-10">
-            Service Areas
+            Core Capabilities
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {services.map((service) => (
@@ -133,7 +133,7 @@ const ServicesTwo = () => {
             How We Can Work Together
           </h2>
           <p className="text-muted-foreground text-xs text-center max-w-lg mx-auto mb-7">
-            Every engagement is tailored to the scope and needs of the project. Here are three common models.
+            Engagements are tailored to the decision, delivery needs, and scope of each project.
           </p>
           <div className="grid md:grid-cols-3 gap-3">
             {engagementModels.map((model) => (
@@ -182,6 +182,9 @@ const ServicesTwo = () => {
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-10">
             Client Types
           </h2>
+          <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl mb-8">
+            We work across public, private, nonprofit, and academic sectors to align investment, policy, and community priorities.
+          </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
             {clientTypes.map((group) => (
               <div key={group.category} className="bg-card rounded-lg shadow-card p-3">
