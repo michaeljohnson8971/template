@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const projects = [
@@ -172,7 +173,7 @@ const Portfolio = () => {
       <section className="relative py-28 lg:py-36 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-5">
+            <p className="mono-label mb-5">
               Portfolio
             </p>
             <h1 className="font-display text-4xl md:text-5xl text-foreground leading-tight mb-6">
@@ -192,7 +193,7 @@ const Portfolio = () => {
             {categories.map((cat) => (
               <span
                 key={cat}
-                className="px-4 py-2 rounded-full text-xs font-medium border border-border text-muted-foreground hover:border-terracotta hover:text-terracotta transition-colors"
+                className="font-mono text-[10px] uppercase tracking-[0.15em] border-b border-border pb-2 text-muted-foreground"
               >
                 {cat}
               </span>
@@ -208,20 +209,18 @@ const Portfolio = () => {
             {projects.map((project, i) => (
               <div
                 key={i}
-                className={`grid lg:grid-cols-2 gap-12 items-center ${
-                  i % 2 === 1 ? "lg:direction-rtl" : ""
-                }`}
+                className="grid lg:grid-cols-2 gap-12 items-center border-t border-border pt-12"
               >
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="w-full aspect-[4/3] object-cover rounded-2xl shadow-card"
+                    className="w-full aspect-[4/3] object-cover grayscale border border-border"
                   />
                 </div>
                 <div className={i % 2 === 1 ? "lg:order-1" : ""}>
                   <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta">
+                    <span className="mono-label">
                       {project.category}
                     </span>
                     <span className="text-xs text-muted-foreground/50">•</span>
@@ -236,14 +235,14 @@ const Portfolio = () => {
                   <p className="text-muted-foreground leading-relaxed mb-6">
                     {project.description}
                   </p>
-                  <div className="bg-secondary/60 rounded-xl p-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-foreground mb-3">
+                  <div className="border-t border-border pt-5">
+                    <p className="mono-label text-foreground mb-3">
                       Key Outcomes
                     </p>
                     <ul className="space-y-2">
                       {project.outcomes.map((outcome) => (
                         <li key={outcome} className="text-sm text-muted-foreground flex items-start gap-2.5">
-                          <ArrowRight size={12} className="text-terracotta mt-1 shrink-0" />
+                          <span className="w-4 h-px bg-foreground/30 mt-2.5 shrink-0" aria-hidden="true" />
                           {outcome}
                         </li>
                       ))}
@@ -265,13 +264,13 @@ const Portfolio = () => {
           <p className="text-primary-foreground/60 text-lg mb-12 leading-relaxed">
             We welcome conversations about new projects, research partnerships, and strategic initiatives.
           </p>
-          <a
-            href="/services#contact"
-            className="inline-flex items-center gap-2.5 bg-terracotta text-accent-foreground px-10 py-4 rounded-full font-medium hover:bg-terracotta-light transition-all shadow-elevated"
+          <Link
+            to="/services#contact"
+            className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-primary-foreground underline underline-offset-8 hover:text-primary-foreground/70 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             Get in Touch
             <ArrowRight size={16} />
-          </a>
+          </Link>
         </div>
       </section>
     </main>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Search, BarChart3, Users, Lightbulb, ArrowRight, Briefcase, RefreshCw, MessageSquare } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 import communityImg from "@/assets/community-planning.jpg";
 
 const services = [
@@ -23,16 +24,16 @@ const services = [
 ];
 
 const methodology = [
-  { icon: Search, step: "01", title: "Discovery & Scoping", description: "Clarify objectives, decision needs, stakeholders, constraints, and deliverables; establish the workplan and engagement approach." },
-  { icon: BarChart3, step: "02", title: "Research & Feasibility", description: "Integrate market, site, economic, spatial, policy, and regulatory analysis to identify needs, constraints, and feasible paths." },
-  { icon: Lightbulb, step: "03", title: "Finance & Strategy", description: "Evaluate investment scenarios and develop financing, capital-planning, policy, or program recommendations grounded in the analysis." },
-  { icon: Users, step: "04", title: "Engagement & Delivery", description: "Align partners through interviews, power mapping, and co-design; deliver clear findings, implementation plans, and next steps." },
+  { step: "01", title: "Discovery & Scoping", description: "Clarify objectives, decision needs, stakeholders, constraints, and deliverables; establish the workplan and engagement approach." },
+  { step: "02", title: "Research & Feasibility", description: "Integrate market, site, economic, spatial, policy, and regulatory analysis to identify needs, constraints, and feasible paths." },
+  { step: "03", title: "Finance & Strategy", description: "Evaluate investment scenarios and develop financing, capital-planning, policy, or program recommendations grounded in the analysis." },
+  { step: "04", title: "Engagement & Delivery", description: "Align partners through interviews, power mapping, and co-design; deliver clear findings, implementation plans, and next steps." },
 ];
 
 const engagementModels = [
-  { icon: Briefcase, title: "Project-Based", description: "Defined engagements for feasibility studies, climate-finance strategies, capital plans, policy analysis, or program design—with clear deliverables and timelines." },
-  { icon: RefreshCw, title: "Retainer", description: "Ongoing senior advisory for organizations coordinating capital, policy, and cross-sector initiatives as priorities evolve." },
-  { icon: MessageSquare, title: "Advisory", description: "Focused guidance on project origination, financing options, policy and regulatory strategy, or partnership alignment." },
+  { title: "Project-Based", description: "Defined engagements for feasibility studies, climate-finance strategies, capital plans, policy analysis, or program design—with clear deliverables and timelines." },
+  { title: "Retainer", description: "Ongoing senior advisory for organizations coordinating capital, policy, and cross-sector initiatives as priorities evolve." },
+  { title: "Advisory", description: "Focused guidance on project origination, financing options, policy and regulatory strategy, or partnership alignment." },
 ];
 
 const clientTypes = [
@@ -42,58 +43,93 @@ const clientTypes = [
   { category: "Developers & Community Partners", items: ["Real estate and infrastructure developers", "Community development organizations", "Neighborhood and housing organizations"] },
 ];
 
-/**
- * CONFIGURATION:
- * Paste your Microsoft Forms or Google Forms embed URL below.
- * 
- * Microsoft Forms:
- *   1. Go to forms.office.com → open your form → Share → Embed
- *   2. Copy the src URL from the iframe code
- *   Example: "https://forms.office.com/Pages/ResponsePage.aspx?id=YOUR_FORM_ID&embed=true"
- * 
- * Google Forms:
- *   1. Go to docs.google.com/forms → open your form → Send → <> Embed
- *   2. Copy the src URL from the iframe code
- *   Example: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true"
- */
-const FORM_EMBED_URL = "";
+const inquiryTypes = ["General Inquiry", "Project Scoping", "Speaking Request", "Media", "Other"];
+const referralSources = ["Referral", "LinkedIn", "Web Search", "Conference", "Other"];
 
 const Services = () => {
   const location = useLocation();
-  const [formLoaded, setFormLoaded] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "", email: "", phone: "", organization: "", inquiryType: "", referralSource: "", message: "",
+  });
 
   useEffect(() => {
     const id = location.hash.replace("#", "");
     if (id) {
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      const frame = requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+      });
+      return () => cancelAnimationFrame(frame);
     }
   }, [location]);
 
-  const isGoogleForm = FORM_EMBED_URL.includes("docs.google.com/forms");
-  const isMicrosoftForm = FORM_EMBED_URL.includes("forms.office.com") || FORM_EMBED_URL.includes("forms.microsoft.com");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  // Previous webhook template retained for a future delivery connection.
+  // Never place a private credential in this public frontend.
+  const POWER_AUTOMATE_WEBHOOK_URL = "";
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.organization.trim() || !formData.message.trim()) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+
+    if (!POWER_AUTOMATE_WEBHOOK_URL) {
+      toast.error("Message not sent: contact delivery is not connected yet. Please email hello@dablstudio.com.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(POWER_AUTOMATE_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || null,
+          organization: formData.organization,
+          inquiryType: formData.inquiryType || null,
+          referralSource: formData.referralSource || null,
+          message: formData.message,
+          submittedAt: new Date().toISOString(),
+        }),
+      });
+
+      if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+      toast.success("Thank you for reaching out. We typically respond within 5–7 business days.");
+      setFormData({ name: "", email: "", phone: "", organization: "", inquiryType: "", referralSource: "", message: "" });
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast.error("Something went wrong. Please try again or email us directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const inputClasses = "w-full px-4 py-3 bg-background border border-border text-sm text-foreground focus:outline-none focus:border-foreground transition-colors font-body";
+  const labelClasses = "block text-xs font-mono uppercase tracking-[0.15em] text-muted-foreground mb-2";
 
   return (
     <main className="pt-20">
       {/* Hero */}
-      <section className="relative py-20 lg:py-24 bg-secondary">
+      <section className="border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-4">Climate, Energy & Development Advisory</p>
-              <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-4">
+          <div className="grid lg:grid-cols-2 gap-0">
+            <div className="py-20 lg:py-32 lg:pr-16">
+              <p className="mono-label mb-6">Climate, Energy & Development Advisory</p>
+              <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-6">
                 Turning Complex Challenges Into Fundable Projects
               </h1>
-              <p className="text-muted-foreground text-base leading-relaxed">
-                DABL Studio advises public agencies, financial institutions, universities, developers, and community organizations on climate, energy, infrastructure, and economic development. We connect policy and market research with project feasibility, capital strategy, financial analysis, and stakeholder engagement to move ideas toward fundable, community-centered investment.
+              <p className="text-muted-foreground text-base leading-relaxed max-w-md">
+                DABL_STUDIO advises public agencies, financial institutions, universities, developers, and community organizations on climate, energy, infrastructure, and economic development. We connect policy and market research with project feasibility, capital strategy, financial analysis, and stakeholder engagement to move ideas toward fundable, community-centered investment.
               </p>
             </div>
-            <div className="hidden lg:block">
+            <div className="hidden lg:block relative">
               <img
                 src={communityImg}
                 alt="Community planning session"
-                className="w-full aspect-[4/3] object-cover rounded-2xl opacity-60 grayscale-[30%]"
+                className="absolute inset-0 w-full h-full object-cover grayscale"
               />
             </div>
           </div>
@@ -101,20 +137,21 @@ const Services = () => {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-5 lg:py-6">
+      <section id="services" className="py-24 lg:py-32 border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-4">Consulting Services</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-10">
+          <p className="mono-label mb-4">Consulting Services</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-16">
             Core Capabilities
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {services.map((service) => (
-              <div key={service.title} className="bg-card p-4 rounded-xl shadow-card">
-                <h3 className="font-display text-sm text-foreground mb-2">{service.title}</h3>
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
+            {services.map((service, i) => (
+              <div key={service.title} className="border-t border-border pt-8">
+                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display text-lg text-foreground mt-4 mb-4">{service.title}</h3>
                 <ul className="space-y-2">
                   {service.items.map((item) => (
-                    <li key={item} className="text-muted-foreground text-xs flex items-start gap-2">
-                      <span className="w-1 h-1 rounded-full bg-terracotta/50 mt-1.5 shrink-0" />
+                    <li key={item} className="text-muted-foreground text-sm flex items-start gap-3">
+                      <span className="w-4 h-px bg-foreground/30 mt-2.5 shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -126,23 +163,21 @@ const Services = () => {
       </section>
 
       {/* Engagement Models */}
-      <section className="py-10 lg:py-14 bg-secondary">
+      <section className="py-24 lg:py-32 bg-secondary border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-3 text-center">Engagement</p>
-          <h2 className="font-display text-xl md:text-2xl text-foreground text-center mb-3">
+          <p className="mono-label mb-4 text-center">Engagement</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-6">
             How We Can Work Together
           </h2>
-          <p className="text-muted-foreground text-xs text-center max-w-lg mx-auto mb-7">
+          <p className="text-muted-foreground text-sm text-center max-w-lg mx-auto mb-16">
             Engagements are tailored to the decision, delivery needs, and scope of each project.
           </p>
-          <div className="grid md:grid-cols-3 gap-3">
-            {engagementModels.map((model) => (
-              <div key={model.title} className="bg-background p-4 rounded-lg shadow-card text-center">
-                <div className="w-8 h-8 rounded-lg bg-terracotta/10 flex items-center justify-center mx-auto mb-3">
-                  <model.icon className="text-terracotta" size={14} strokeWidth={1.5} />
-                </div>
-                <h3 className="font-display text-sm text-foreground mb-1.5">{model.title}</h3>
-                <p className="text-muted-foreground text-[10px] leading-relaxed">{model.description}</p>
+          <div className="grid md:grid-cols-3 gap-12">
+            {engagementModels.map((model, i) => (
+              <div key={model.title} className="border-t border-border pt-8 text-center">
+                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display text-lg text-foreground mt-4 mb-4">{model.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{model.description}</p>
               </div>
             ))}
           </div>
@@ -150,25 +185,20 @@ const Services = () => {
       </section>
 
       {/* Methodology */}
-      <section className="py-14 lg:py-16 bg-primary">
+      <section className="py-24 lg:py-32 bg-primary border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-3">Approach</p>
-          <h2 className="font-display text-xl md:text-2xl text-primary-foreground mb-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-4">Approach</p>
+          <h2 className="font-display text-2xl md:text-3xl text-primary-foreground mb-16">
             Methodology
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
             {methodology.map((step) => (
-              <div key={step.step} className="relative bg-primary-foreground/5 p-4 rounded-xl">
-                <span className="font-display text-3xl font-bold text-primary-foreground/20 absolute top-2 right-3">
+              <div key={step.step} className="border-t border-primary-foreground/15 pt-8">
+                <span className="font-mono text-3xl font-bold text-primary-foreground/15">
                   {step.step}
                 </span>
-                <div className="pt-4">
-                  <div className="w-8 h-8 rounded-lg bg-terracotta/15 flex items-center justify-center mb-3">
-                    <step.icon className="text-terracotta" size={14} strokeWidth={1.5} />
-                  </div>
-                  <h3 className="font-display text-sm text-primary-foreground mb-2">{step.title}</h3>
-                  <p className="text-primary-foreground/55 text-xs leading-relaxed">{step.description}</p>
-                </div>
+                <h3 className="font-display text-lg text-primary-foreground mt-4 mb-3">{step.title}</h3>
+                <p className="text-primary-foreground/50 text-sm leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -176,98 +206,110 @@ const Services = () => {
       </section>
 
       {/* Client Types */}
-      <section className="py-20 lg:py-24">
+      <section className="py-24 lg:py-32 border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-4">Who We Work With</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-10">
+          <p className="mono-label mb-4">Who We Work With</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-16">
             Client Types
           </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl mb-8">
-            We work across public, private, nonprofit, and academic sectors to align investment, policy, and community priorities.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
-            {clientTypes.map((group) => (
-              <div key={group.category} className="bg-card rounded-lg shadow-card p-3">
-                <h3 className="font-display text-xs text-foreground mb-1.5">{group.category}</h3>
-                <div className="space-y-1">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+            {clientTypes.map((group, i) => (
+              <div key={group.category} className="border-t border-border pt-8">
+                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display text-base text-foreground mt-4 mb-4">{group.category}</h3>
+                <div className="space-y-2">
                   {group.items.map((item) => (
-                    <div key={item} className="flex items-center gap-1.5">
-                      <ArrowRight size={8} className="text-terracotta shrink-0" />
-                      <span className="text-muted-foreground text-[10px]">{item}</span>
+                    <div key={item} className="flex items-center gap-3">
+                      <span className="w-4 h-px bg-foreground/30 shrink-0" />
+                      <span className="text-muted-foreground text-sm">{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-10 text-center">
+          <div className="mt-16 text-center">
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 text-terracotta font-medium text-sm hover:underline underline-offset-4 transition-all"
+              className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground underline underline-offset-8 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               See Clients' Projects
-              <ArrowRight size={16} />
+              <ArrowRight size={14} strokeWidth={1.5} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Contact — Embedded Form */}
-      <section id="contact" className="py-28 lg:py-36 bg-secondary">
+      {/* Contact */}
+      <section id="contact" className="scroll-mt-20 py-24 lg:py-32 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-5 text-center">Contact</p>
+          <div className="max-w-2xl mx-auto">
+            <p className="mono-label mb-6 text-center">Contact</p>
             <h2 className="font-display text-3xl md:text-4xl text-foreground text-center mb-4">
               Every Project Starts With a Conversation
             </h2>
-            <p className="text-muted-foreground text-center mb-2">
-              Fill out the form below to start a conversation, or reach out directly at{" "}
-              <a href="mailto:hello@dablstudio.com" className="text-terracotta hover:underline underline-offset-4">
+            <p className="text-muted-foreground text-center text-sm mb-2">
+              Send a message to start a conversation, or reach out directly at{" "}
+              <a href="mailto:hello@dablstudio.com" className="text-foreground hover:underline underline-offset-4">
                 hello@dablstudio.com
               </a>
             </p>
-            <p className="text-muted-foreground/50 text-sm text-center mb-14">
+            <p className="text-muted-foreground/50 text-xs text-center mb-16 font-mono tracking-wide">
               We typically respond within 5–7 business days.
             </p>
 
-            {FORM_EMBED_URL ? (
-              <div className="relative bg-background rounded-2xl shadow-card overflow-hidden">
-                {!formLoaded && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-background z-10">
-                    <div className="flex flex-col items-center gap-3">
-                      <div className="w-8 h-8 border-2 border-terracotta/30 border-t-terracotta rounded-full animate-spin" />
-                      <p className="text-sm text-muted-foreground">Loading form...</p>
-                    </div>
-                  </div>
-                )}
-                <iframe
-                  src={FORM_EMBED_URL}
-                  title="Contact Form"
-                  className="w-full border-0 rounded-2xl"
-                  style={{ minHeight: isGoogleForm ? "900px" : isMicrosoftForm ? "800px" : "800px" }}
-                  onLoad={() => setFormLoaded(true)}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
-                />
-              </div>
-            ) : (
-              <div className="bg-background rounded-2xl shadow-card p-12 text-center">
-                <div className="w-16 h-16 rounded-full bg-terracotta/10 flex items-center justify-center mx-auto mb-6">
-                  <MessageSquare className="text-terracotta" size={24} strokeWidth={1.5} />
+            <p role="status" className="text-sm text-muted-foreground mb-8 border-t border-border pt-4">
+              Contact delivery is not connected yet. Messages entered here will not be sent; please email us directly for now.
+            </p>
+            <form aria-label="Contact form" onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="name" className={labelClasses}>Full Name *</label>
+                  <input id="name" type="text" required maxLength={100} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputClasses} />
                 </div>
-                <h3 className="font-display text-xl text-foreground mb-3">Form Coming Soon</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-md mx-auto">
-                  Our contact form is being set up. In the meantime, please reach out directly via email.
-                </p>
-                <a
-                  href="mailto:hello@dablstudio.com"
-                  className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full font-medium text-sm hover:bg-navy-light transition-all shadow-soft"
-                >
-                  Email Us
-                  <ArrowRight size={16} />
-                </a>
+                <div>
+                  <label htmlFor="email" className={labelClasses}>Email *</label>
+                  <input id="email" type="email" required maxLength={255} value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputClasses} />
+                </div>
               </div>
-            )}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="organization" className={labelClasses}>Organization / Entity *</label>
+                  <input id="organization" type="text" required maxLength={200} value={formData.organization} onChange={(e) => setFormData({ ...formData, organization: e.target.value })} className={inputClasses} />
+                </div>
+                <div>
+                  <label htmlFor="phone" className={labelClasses}>Phone (optional)</label>
+                  <input id="phone" type="tel" maxLength={20} value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className={inputClasses} />
+                </div>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="inquiryType" className={labelClasses}>Inquiry Type</label>
+                  <select id="inquiryType" value={formData.inquiryType} onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })} className={inputClasses}>
+                    <option value="">Select one...</option>
+                    {inquiryTypes.map((type) => (<option key={type} value={type}>{type}</option>))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="referralSource" className={labelClasses}>How did you hear about us?</label>
+                  <select id="referralSource" value={formData.referralSource} onChange={(e) => setFormData({ ...formData, referralSource: e.target.value })} className={inputClasses}>
+                    <option value="">Select one...</option>
+                    {referralSources.map((source) => (<option key={source} value={source}>{source}</option>))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="message" className={labelClasses}>Message / Project Description *</label>
+                <textarea id="message" required rows={5} maxLength={2000} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`${inputClasses} resize-none`} />
+              </div>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="font-mono text-xs uppercase tracking-[0.2em] text-foreground underline underline-offset-8 py-4 hover:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+              </button>
+            </form>
           </div>
         </div>
       </section>
