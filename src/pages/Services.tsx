@@ -189,9 +189,8 @@ const Services = () => {
             How We Can Work Together
           </h2>
           <div className="grid md:grid-cols-3 gap-x-[36px] gap-y-[24px]">
-            {engagementModels.map((model, i) => (
+            {engagementModels.map((model) => (
               <div key={model.title} className="border-t border-border pt-[12px] text-center">
-                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="font-display text-lg text-foreground mt-[6px] mb-[6px]">{model.title}</h3>
                 <p className="text-muted-foreground text-sm leading-snug">{model.description}</p>
               </div>
