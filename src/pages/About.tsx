@@ -98,7 +98,7 @@ const About = () => {
       </section>
 
       {/* Bio Section */}
-      <section className="py-[84px] lg:py-[112px]">
+      <section className="pt-[84px] pb-[57px] lg:pt-[112px] lg:pb-[76px]">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-16">
             <div className="lg:col-span-4">
@@ -137,7 +137,7 @@ const About = () => {
       </section>
 
       {/* Credentials */}
-      <section className="py-[84px] lg:py-[112px] bg-secondary border-t border-b border-border">
+      <section className="pt-[38px] pb-[45px] lg:pt-[50px] lg:pb-[60px] bg-secondary border-t border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <p className="mono-label mb-4 text-center">Background</p>
           <h2 className="font-display text-3xl md:text-4xl text-foreground text-center mb-[70px]">
@@ -145,7 +145,7 @@ const About = () => {
           </h2>
           <div className="grid md:grid-cols-3 gap-12">
             {credentials.map((cred, i) => (
-              <div key={cred.title} className="border-t border-border pt-8">
+              <div key={cred.title} className="border-t border-border pt-[26px]">
                 <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="font-display text-lg text-foreground mt-4 mb-6">
                   {cred.title}
