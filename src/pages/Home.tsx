@@ -2,29 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import heroCityscape from "@/assets/hero-cityscape.jpg";
 
-const expertise = [
-  {
-    title: "Economic Development Strategy",
-    description: "Designing strategies that guide investment and strengthen local economies.",
-    items: ["Strategic planning", "Investment frameworks", "District revitalization", "Program design"],
-  },
-  {
-    title: "Community Investment",
-    description: "Supporting initiatives that bring coordinated capital and programs to neighborhoods.",
-    items: ["Neighborhood investment strategies", "Coordinated capital deployment", "Inclusive development", "Place-based initiatives"],
-  },
-  {
-    title: "Small Business Ecosystems",
-    description: "Strengthening systems that support entrepreneurs and neighborhood business districts.",
-    items: ["Ecosystem analysis", "Commercial corridor strategy", "Entrepreneurship support", "Small business programs"],
-  },
-  {
-    title: "Research & Policy",
-    description: "Producing research and analysis that informs economic development decision-making.",
-    items: ["Market analysis", "Policy evaluation", "Economic landscape studies", "Program assessment"],
-  },
-];
-
 const experiences = [
   {
     slug: "small-business-ecosystem-dashboard",
@@ -100,33 +77,6 @@ const Home = () => {
             alt="Chicago skyline"
             className="w-full h-full object-cover grayscale opacity-15"
           />
-        </div>
-      </section>
-
-      {/* Areas of Work */}
-      <section className="py-24 lg:py-32 bg-secondary border-t border-border">
-        <div className="container mx-auto px-6 lg:px-8">
-          <p className="mono-label mb-4">Areas of Work</p>
-          <h2 className="font-display text-3xl md:text-4xl text-foreground mb-20">
-            Core Focus Areas
-          </h2>
-          <div className="grid md:grid-cols-2 gap-x-16 gap-y-16">
-            {expertise.map((area, i) => (
-              <div key={area.title} className="border-t border-border pt-8">
-                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-xl text-foreground mt-4 mb-3">{area.title}</h3>
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">{area.description}</p>
-                <ul className="space-y-2">
-                  {area.items.map((item) => (
-                    <li key={item} className="text-xs text-muted-foreground flex items-start gap-3">
-                      <span className="w-4 h-px bg-foreground/30 mt-2 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

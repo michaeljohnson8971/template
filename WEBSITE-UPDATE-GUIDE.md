@@ -80,9 +80,6 @@ There is currently no Privacy Policy link in the footer.
 | Primary CTA | `Get in Touch` → `/services#contact` |
 | Secondary CTA | `View Services` → `/services` |
 
-### Areas of Work
-Edit the `expertise` array. Each object has `title`, `description`, and `items` (bullet list).
-
 ### Selected Experience
 Edit the `experiences` array. Each object has `title` and `description`.
 - Each project row links to its matching project on `/work`.
