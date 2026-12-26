@@ -107,7 +107,7 @@ const Services = () => {
     }
   };
 
-  const inputClasses = "w-full px-4 py-[11px] bg-background border border-border text-sm text-foreground focus:outline-none focus:border-foreground transition-colors font-body";
+  const inputClasses = "w-full px-4 py-[10px] bg-background border border-border text-sm text-foreground focus:outline-none focus:border-foreground transition-colors font-body";
   const labelClasses = "block text-xs font-mono uppercase tracking-[0.15em] text-muted-foreground mb-[7px]";
 
   return (
@@ -116,9 +116,9 @@ const Services = () => {
       <section className="border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-0">
-            <div className="py-[70px] lg:py-[113px] lg:pr-16">
-              <p className="mono-label mb-[21px]">Climate, Energy & Development Advisory</p>
-              <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-[21px]">
+            <div className="py-[67px] lg:py-[107px] lg:pr-16">
+              <p className="mono-label mb-[20px]">Climate, Energy & Development Advisory</p>
+              <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-[20px]">
                 Turning Complex Challenges Into Fundable Projects
               </h1>
               <p className="text-muted-foreground text-base leading-relaxed max-w-md">
@@ -137,18 +137,18 @@ const Services = () => {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-[84px] lg:py-[113px] border-b border-border">
+      <section id="services" className="py-[80px] lg:py-[107px] border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="mono-label mb-[14px]">Consulting Services</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[56px]">
+          <p className="mono-label mb-[13px]">Consulting Services</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[53px]">
             Core Capabilities
           </h2>
-          <div className="grid md:grid-cols-2 gap-x-16 gap-y-[42px]">
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-[40px]">
             {services.map((service, i) => (
-              <div key={service.title} className="border-t border-border pt-[28px]">
+              <div key={service.title} className="border-t border-border pt-[27px]">
                 <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-lg text-foreground mt-[14px] mb-[14px]">{service.title}</h3>
-                <ul className="space-y-2">
+                <h3 className="font-display text-lg text-foreground mt-[13px] mb-[13px]">{service.title}</h3>
+                <ul className="space-y-[7px]">
                   {service.items.map((item) => (
                     <li key={item} className="text-muted-foreground text-sm flex items-start gap-3">
                       <span className="w-4 h-px bg-foreground/30 mt-2.5 shrink-0" />
@@ -163,20 +163,20 @@ const Services = () => {
       </section>
 
       {/* Engagement Models */}
-      <section className="py-[84px] lg:py-[113px] bg-secondary border-b border-border">
+      <section className="py-[80px] lg:py-[107px] bg-secondary border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="mono-label mb-[14px] text-center">Engagement</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-[21px]">
+          <p className="mono-label mb-[13px] text-center">Engagement</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-[20px]">
             How We Can Work Together
           </h2>
-          <p className="text-muted-foreground text-sm text-center max-w-lg mx-auto mb-[56px]">
+          <p className="text-muted-foreground text-sm text-center max-w-lg mx-auto mb-[53px]">
             Engagements are tailored to the decision, delivery needs, and scope of each project.
           </p>
-          <div className="grid md:grid-cols-3 gap-[42px]">
+          <div className="grid md:grid-cols-3 gap-x-12 gap-y-[40px]">
             {engagementModels.map((model, i) => (
-              <div key={model.title} className="border-t border-border pt-[28px] text-center">
+              <div key={model.title} className="border-t border-border pt-[27px] text-center">
                 <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-lg text-foreground mt-[14px] mb-[14px]">{model.title}</h3>
+                <h3 className="font-display text-lg text-foreground mt-[13px] mb-[13px]">{model.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{model.description}</p>
               </div>
             ))}
@@ -185,19 +185,19 @@ const Services = () => {
       </section>
 
       {/* Methodology */}
-      <section className="py-[84px] lg:py-[113px] bg-primary border-b border-border">
+      <section className="py-[80px] lg:py-[107px] bg-primary border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-[14px]">Approach</p>
-          <h2 className="font-display text-2xl md:text-3xl text-primary-foreground mb-[56px]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-[13px]">Approach</p>
+          <h2 className="font-display text-2xl md:text-3xl text-primary-foreground mb-[53px]">
             Methodology
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-[42px]">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-[40px]">
             {methodology.map((step) => (
-              <div key={step.step} className="border-t border-primary-foreground/15 pt-[28px]">
+              <div key={step.step} className="border-t border-primary-foreground/15 pt-[27px]">
                 <span className="font-mono text-3xl font-bold text-primary-foreground/15">
                   {step.step}
                 </span>
-                <h3 className="font-display text-lg text-primary-foreground mt-[14px] mb-[11px]">{step.title}</h3>
+                <h3 className="font-display text-lg text-primary-foreground mt-[13px] mb-[10px]">{step.title}</h3>
                 <p className="text-primary-foreground/50 text-sm leading-relaxed">{step.description}</p>
               </div>
             ))}
@@ -206,18 +206,18 @@ const Services = () => {
       </section>
 
       {/* Client Types */}
-      <section className="py-[84px] lg:py-[113px] border-b border-border">
+      <section className="py-[80px] lg:py-[107px] border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <p className="mono-label mb-[14px]">Who We Work With</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[56px]">
+          <p className="mono-label mb-[13px]">Who We Work With</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[53px]">
             Client Types
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-[42px]">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-[40px]">
             {clientTypes.map((group, i) => (
-              <div key={group.category} className="border-t border-border pt-[28px]">
+              <div key={group.category} className="border-t border-border pt-[27px]">
                 <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-base text-foreground mt-[14px] mb-[14px]">{group.category}</h3>
-                <div className="space-y-2">
+                <h3 className="font-display text-base text-foreground mt-[13px] mb-[13px]">{group.category}</h3>
+                <div className="space-y-[7px]">
                   {group.items.map((item) => (
                     <div key={item} className="flex items-center gap-3">
                       <span className="w-4 h-px bg-foreground/30 shrink-0" />
@@ -228,7 +228,7 @@ const Services = () => {
               </div>
             ))}
           </div>
-          <div className="mt-[56px] text-center">
+          <div className="mt-[53px] text-center">
             <Link
               to="/work"
               className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground underline underline-offset-8 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -241,11 +241,11 @@ const Services = () => {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="scroll-mt-20 py-[84px] lg:py-[113px] bg-secondary">
+      <section id="contact" className="scroll-mt-20 py-[80px] lg:py-[107px] bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-2xl mx-auto">
-            <p className="mono-label mb-[21px] text-center">Contact</p>
-            <h2 className="font-display text-3xl md:text-4xl text-foreground text-center mb-[14px]">
+            <p className="mono-label mb-[20px] text-center">Contact</p>
+            <h2 className="font-display text-3xl md:text-4xl text-foreground text-center mb-[13px]">
               Every Project Starts With a Conversation
             </h2>
             <p className="text-muted-foreground text-center text-sm mb-[7px]">
@@ -254,15 +254,15 @@ const Services = () => {
                 hello@dablstudio.com
               </a>
             </p>
-            <p className="text-muted-foreground/50 text-xs text-center mb-[56px] font-mono tracking-wide">
+            <p className="text-muted-foreground/50 text-xs text-center mb-[53px] font-mono tracking-wide">
               We typically respond within 5–7 business days.
             </p>
 
-            <p role="status" className="text-sm text-muted-foreground mb-[28px] border-t border-border pt-[14px]">
+            <p role="status" className="text-sm text-muted-foreground mb-[27px] border-t border-border pt-[13px]">
               Contact delivery is not connected yet. Messages entered here will not be sent; please email us directly for now.
             </p>
-            <form aria-label="Contact form" onSubmit={handleSubmit} className="space-y-[21px]">
-              <div className="grid md:grid-cols-2 gap-[21px]">
+            <form aria-label="Contact form" onSubmit={handleSubmit} className="space-y-[20px]">
+              <div className="grid md:grid-cols-2 gap-x-6 gap-y-[20px]">
                 <div>
                   <label htmlFor="name" className={labelClasses}>Full Name *</label>
                   <input id="name" type="text" required maxLength={100} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputClasses} />
@@ -272,7 +272,7 @@ const Services = () => {
                   <input id="email" type="email" required maxLength={255} value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputClasses} />
                 </div>
               </div>
-              <div className="grid md:grid-cols-2 gap-[21px]">
+              <div className="grid md:grid-cols-2 gap-x-6 gap-y-[20px]">
                 <div>
                   <label htmlFor="organization" className={labelClasses}>Organization / Entity *</label>
                   <input id="organization" type="text" required maxLength={200} value={formData.organization} onChange={(e) => setFormData({ ...formData, organization: e.target.value })} className={inputClasses} />
@@ -282,7 +282,7 @@ const Services = () => {
                   <input id="phone" type="tel" maxLength={20} value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className={inputClasses} />
                 </div>
               </div>
-              <div className="grid md:grid-cols-2 gap-[21px]">
+              <div className="grid md:grid-cols-2 gap-x-6 gap-y-[20px]">
                 <div>
                   <label htmlFor="inquiryType" className={labelClasses}>Inquiry Type</label>
                   <select id="inquiryType" value={formData.inquiryType} onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })} className={inputClasses}>
@@ -305,7 +305,7 @@ const Services = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-foreground underline underline-offset-8 py-[14px] hover:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-foreground underline underline-offset-8 py-[13px] hover:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
               </button>
