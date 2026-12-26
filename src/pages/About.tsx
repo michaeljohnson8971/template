@@ -8,7 +8,7 @@ const credentials = [
     title: "Education",
     items: [
       "Harvard University Master of Urban Planning — Concentration in Data Analytics & Real Estate Development Finance",
-      "University of Illinois at Chicago Bachelor of Arts — Urban Studies & Economics",
+      "University of Illinois at Chicago Bachelor of Arts — Urban Studies",
     ],
   },
   {
