@@ -10,7 +10,8 @@ const Footer = () => {
               DABL_STUDIO
             </h3>
             <p className="text-background/50 text-sm leading-relaxed max-w-xs">
-              Economic development consultancy working with cities, nonprofits, and institutions to build stronger local economies.
+              Strategic advisory and project development for climate, energy,
+              infrastructure, real estate, public finance, and economic development.
             </p>
           </div>
           <div className="md:col-span-3 md:col-start-7">
