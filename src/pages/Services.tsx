@@ -182,7 +182,7 @@ const Services = () => {
       </section>
 
       {/* Methodology */}
-      <section className="py-[53px] lg:py-[70px] bg-primary border-b border-border">
+      <section className="pt-[26px] pb-[53px] lg:pt-[35px] lg:pb-[70px] bg-primary border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-[9px]">Approach</p>
           <h2 className="font-display text-2xl md:text-3xl text-primary-foreground mb-[40px]">
@@ -203,17 +203,16 @@ const Services = () => {
       </section>
 
       {/* Client Types */}
-      <section className="py-[53px] lg:py-[70px] border-b border-border">
+      <section className="pt-[19px] pb-[53px] lg:pt-[25px] lg:pb-[70px] border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="mono-label mb-[9px]">Who We Work With</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[40px]">
             Client Types
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-[36px] gap-y-[30px]">
-            {clientTypes.map((group, i) => (
-              <div key={group.category} className="border-t border-border pt-[20px]">
-                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-base text-foreground mt-[9px] mb-[9px]">{group.category}</h3>
+            {clientTypes.map((group) => (
+              <div key={group.category} className="border-t border-border pt-[18px]">
+                <h3 className="font-display text-base text-foreground mb-[9px]">{group.category}</h3>
                 <div className="space-y-[5px]">
                   {group.items.map((item) => (
                     <div key={item} className="flex items-center gap-[10px]">
