@@ -135,7 +135,7 @@ const Services = () => {
       <section className="border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <div className="grid lg:grid-cols-2 gap-0">
-            <div className="py-[50px] lg:py-[80px] lg:pr-[48px]">
+            <div className="pt-[50px] pb-[43px] lg:pt-[80px] lg:pb-[68px] lg:pr-[48px]">
               <p className="mono-label mb-[15px]">Climate, Energy & Development Advisory</p>
               <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-[15px]">
                 Turning Complex Challenges Into Fundable Projects
@@ -143,6 +143,15 @@ const Services = () => {
               <p className="text-muted-foreground text-base leading-relaxed max-w-md">
                 DABL_STUDIO advises public agencies, financial institutions, universities, developers, and community organizations on climate, energy, infrastructure, and economic development. We connect policy and market research with project feasibility, capital strategy, financial analysis, and stakeholder engagement to move ideas toward fundable, community-centered investment.
               </p>
+              <div className="mt-[20px]">
+                <Link
+                  to="/portfolio"
+                  className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground underline underline-offset-8 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  See Clients' Projects
+                  <ArrowRight size={14} strokeWidth={1.5} />
+                </Link>
+              </div>
             </div>
             <div className="hidden lg:block relative">
               <img
