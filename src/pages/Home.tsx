@@ -90,7 +90,7 @@ const Home = () => {
                 Selected Work
               </h2>
             </div>
-            <Link to="/work" className="hidden md:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/portfolio" className="hidden md:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors">
               View All
               <ArrowRight size={14} strokeWidth={1.5} />
             </Link>
@@ -117,7 +117,7 @@ const Home = () => {
               </Link>
             ))}
           </div>
-          <Link to="/work" className="md:hidden mt-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors">
+          <Link to="/portfolio" className="md:hidden mt-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors">
             View All Work
             <ArrowRight size={14} strokeWidth={1.5} />
           </Link>
