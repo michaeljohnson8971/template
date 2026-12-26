@@ -22,13 +22,22 @@ const services = [
     items: ["Policy and regulatory analysis", "Financial and operational modeling", "Spatial, economic, and market analysis", "Program design and implementation planning"],
   },
   {
-    title: "Design & Placemaking",
+    title: "Design",
     items: [
-      "Stakeholder engagement, partnerships, and collaborative governance",
-      "Participatory co-design grounded in human-centered design",
+      "Stakeholder engagement and management",
+      "Human-centered design (ideation, synthesis, and prototyping)",
       "Community-based design research and evaluation",
-      "Equitable land-use planning and adaptive reuse",
-      "Community-led placemaking and neighborhood revitalization",
+      "Collaborative governance",
+    ],
+  },
+  {
+    title: "Placemaking",
+    items: [
+      "Participatory Land-Use Planning",
+      "Adaptive Reuse Feasibility and Implementation Planning",
+      "Climate Adaptation and Resilience Planning",
+      "Arts and Cultural Programming and Stewardship",
+      "Asset-Based Community Development Strategy",
     ],
   },
 ];
@@ -147,7 +156,7 @@ const Services = () => {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-[43px] lg:py-[57px] border-b border-border">
+      <section id="services" className="pt-[41px] pb-[43px] lg:pt-[54px] lg:pb-[57px] border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="mono-label mb-[7px]">Consulting Services</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[32px]">
