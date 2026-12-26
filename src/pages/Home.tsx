@@ -103,25 +103,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Value Strip */}
-      <section className="py-24 lg:py-32 border-t border-border">
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-16">
-            {[
-              { title: "Strategy", description: "Actionable economic development frameworks that guide investment and growth." },
-              { title: "Analysis", description: "Research-driven insights that inform policy and program decisions." },
-              { title: "Implementation", description: "From strategy to sustained action — partnership building and program launch." },
-            ].map((pillar, i) => (
-              <div key={pillar.title} className={`animate-fade-up animation-delay-${(i + 1) * 200}`}>
-                <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-2xl text-foreground mt-4 mb-3">{pillar.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{pillar.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Areas of Work */}
       <section className="py-24 lg:py-32 bg-secondary border-t border-border">
         <div className="container mx-auto px-6 lg:px-8">

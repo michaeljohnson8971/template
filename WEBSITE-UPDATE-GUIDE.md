@@ -80,9 +80,6 @@ There is currently no Privacy Policy link in the footer.
 | Primary CTA | `Get in Touch` → `/services#contact` |
 | Secondary CTA | `View Services` → `/services` |
 
-### Value Strip
-The three value-strip items (Strategy, Analysis, Implementation) are defined inline in the component.
-
 ### Areas of Work
 Edit the `expertise` array. Each object has `title`, `description`, and `items` (bullet list).
 
