@@ -49,7 +49,7 @@ This guide describes the current site structure and points to the source files f
 | Nav links | `Home`, `About`, `Work & Services` |
 | Contact link | `/services#contact` |
 
-**To update:** Edit the `navItems` array or brand text. Selected Work and Portfolio are not in the header navigation. Home and Services link to Selected Work; Portfolio is accessible directly at `/portfolio`.
+**To update:** Edit the `navItems` array or brand text. Selected Work and Portfolio are not in the header navigation. Home project rows link to matching sections on `/portfolio`; Services links to `/portfolio` from “See Clients' Projects.”
 
 ---
 
@@ -82,7 +82,7 @@ There is currently no Privacy Policy link in the footer.
 
 ### Selected Experience
 Edit the `experiences` array. Each object has `title` and `description`.
-- Each project row links to its matching project on `/work`.
+- Each project row links to its matching project section on `/portfolio`.
 - The separate **View All** link opens `/portfolio` scrolled to the "Climate Adaptation Finance & Green Industrial Policy" project; the "Selected Work" heading itself is not a link.
 
 ### Bottom CTA
@@ -141,7 +141,7 @@ Edit the `methodology` array. Each has `step`, `title`, and `description`.
 
 ### Client Types
 Edit the `clientTypes` array. Each has a `category` and `items`.
-- **"See Clients' Projects"** link at bottom → navigates to `/work`
+- **"See Clients' Projects"** link at bottom → navigates to `/portfolio`
 
 ### Contact Form
 | Item | Current Value |
@@ -163,8 +163,8 @@ Edit the `clientTypes` array. Each has a `category` and `items`.
 | `/home` | Redirect | Redirects to `/` |
 | `/about` | About | Header and footer |
 | `/services` | Current Services page | Header and footer, labeled “Work & Services” |
-| `/work` | Selected Work | Linked from Home project rows and Services |
-| `/portfolio` | Portfolio | Direct route; not in header/footer navigation |
+| `/work` | Selected Work | Direct route; no longer linked from Home or Services |
+| `/portfolio` | Portfolio | Linked from Home project rows and Services; not in header/footer navigation |
 | `/services-two` | Redirect | Redirects to `/services` |
 
 `src/pages/Services.tsx` is the current Services page. `src/pages/Services_archive.tsx` is not exported or routed; changes there do not update the live page.
@@ -174,7 +174,7 @@ Edit the `clientTypes` array. Each has a `category` and `items`.
 ## Selected Work Page
 **File:** `src/pages/SelectedWork.tsx`
 **Route:** `/work`
-**Status:** Live — linked from Home project rows and the “See Clients' Projects” link on Services. It is not in the header navigation.
+**Status:** Direct route; no longer linked from Home project rows or Services. It is not in the header navigation.
 
 ### Project Data
 The page currently displays five text-based projects. Edit the `projects` array. Each project object has:

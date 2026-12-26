@@ -230,7 +230,7 @@ const Services = () => {
           </div>
           <div className="mt-16 text-center">
             <Link
-              to="/work"
+              to="/portfolio"
               className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground transition-colors"
             >
               See Clients' Projects
