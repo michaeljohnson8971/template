@@ -83,7 +83,7 @@ There is currently no Privacy Policy link in the footer.
 ### Selected Experience
 Edit the `experiences` array. Each object has `title` and `description`.
 - Each project row links to its matching project on `/work`.
-- The separate **View All** link opens `/portfolio` at the top of the page; the "Selected Work" heading itself is not a link.
+- The separate **View All** link opens `/portfolio` scrolled to the "Climate Adaptation Finance & Green Industrial Policy" project; the "Selected Work" heading itself is not a link.
 
 ### Bottom CTA
 | Item | Current Value |

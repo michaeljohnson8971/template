@@ -166,6 +166,12 @@ const projects = [
 
 const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
 
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 const Portfolio = () => {
   return (
     <main className="pt-20">
@@ -209,7 +215,8 @@ const Portfolio = () => {
             {projects.map((project, i) => (
               <div
                 key={i}
-                className="grid lg:grid-cols-2 gap-12 items-center border-t border-border pt-12"
+                id={slugify(project.title)}
+                className="scroll-mt-20 grid lg:grid-cols-2 gap-12 items-center border-t border-border pt-12"
               >
                 <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                   <img
