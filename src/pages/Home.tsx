@@ -4,27 +4,27 @@ import heroCityscape from "@/assets/hero-cityscape.jpg";
 
 const experiences = [
   {
-    slug: "small-business-ecosystem-dashboard",
+    portfolioSlug: "citywide-small-business-support-digital-services-initiative",
     title: "Chicago Small Business Ecosystem & Citywide Dashboard",
     description: "Led Chicago small-business ecosystem and corridor initiatives, directing research that informed a citywide business dashboard and coordinated partners across sectors.",
   },
   {
-    slug: "climate-financing-new-england",
+    portfolioSlug: "climate-adaptation-finance-green-industrial-policy",
     title: "Climate Financing & Capital Strategy Research",
     description: "Conducted climate-finance research and advisory for New England public-sector work, examining municipal financing constraints and translating research into investment and industrial-policy recommendations.",
   },
   {
-    slug: "buffalo-wealth-inequality-strategy",
+    portfolioSlug: "buffalo-mayor-s-office-wealth-building-initiative",
     title: "Buffalo Citywide Wealth-Building & Economic Resilience Initiative",
     description: "Advised Buffalo's mayoral office on a citywide agenda to address wealth inequality, coordinating cross-department planning and advancing wealth-building policy and pilot initiatives.",
   },
   {
-    slug: "just-transition-policy-analysis",
+    portfolioSlug: "national-green-transition-landscape-study",
     title: "Just Transition & Green Industrial Policy Analysis",
     description: "Conducted a national landscape analysis of labor and economic policies related to the green transition, synthesizing policy, labor-market, and industry research to identify replicable models and strategic opportunities.",
   },
   {
-    slug: "englewood-neighborhood-investment-plan",
+    portfolioSlug: "neighborhood-investment-quality-of-life-initiative",
     title: "Englewood Neighborhood Investment & Development Plan",
     description: "Managed a $1.5M neighborhood development portfolio and cross-sector partnerships, updating a five-year plan and aligning public and philanthropic investment around community priorities.",
   },
@@ -98,8 +98,8 @@ const Home = () => {
           <div className="space-y-0">
             {experiences.map((exp, i) => (
               <Link
-                key={i}
-                to={`/work#${exp.slug}`}
+                key={exp.portfolioSlug}
+                to={`/portfolio#${exp.portfolioSlug}`}
                 className="group block border-t border-border py-10 hover:bg-secondary/50 transition-colors px-2 -mx-2"
               >
                 <div className="grid md:grid-cols-12 gap-6 items-start">
