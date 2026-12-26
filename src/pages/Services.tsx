@@ -21,6 +21,16 @@ const services = [
     title: "Applied Research & Project Advisory",
     items: ["Policy and regulatory analysis", "Financial and operational modeling", "Spatial, economic, and market analysis", "Program design and implementation planning"],
   },
+  {
+    title: "Design & Placemaking",
+    items: [
+      "Stakeholder engagement, partnerships, and collaborative governance",
+      "Participatory co-design grounded in human-centered design",
+      "Community-based design research and evaluation",
+      "Equitable land-use planning and adaptive reuse",
+      "Community-led placemaking and neighborhood revitalization",
+    ],
+  },
 ];
 
 const methodology = [
