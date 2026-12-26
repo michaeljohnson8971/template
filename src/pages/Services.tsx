@@ -111,7 +111,7 @@ const Services = () => {
   const labelClasses = "block text-xs font-mono uppercase tracking-[0.15em] text-muted-foreground mb-[5px]";
 
   return (
-    <main className="pt-20">
+    <main className="pt-[70px]">
       {/* Hero */}
       <section className="border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
@@ -137,7 +137,7 @@ const Services = () => {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-[60px] lg:py-[80px] border-b border-border">
+      <section id="services" className="py-[53px] lg:py-[70px] border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="mono-label mb-[9px]">Consulting Services</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[40px]">
@@ -163,7 +163,7 @@ const Services = () => {
       </section>
 
       {/* Engagement Models */}
-      <section className="py-[60px] lg:py-[80px] bg-secondary border-b border-border">
+      <section className="py-[53px] lg:py-[70px] bg-secondary border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="mono-label mb-[9px] text-center">Engagement</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-[15px]">
@@ -185,7 +185,7 @@ const Services = () => {
       </section>
 
       {/* Methodology */}
-      <section className="py-[60px] lg:py-[80px] bg-primary border-b border-border">
+      <section className="py-[53px] lg:py-[70px] bg-primary border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-[9px]">Approach</p>
           <h2 className="font-display text-2xl md:text-3xl text-primary-foreground mb-[40px]">
@@ -206,7 +206,7 @@ const Services = () => {
       </section>
 
       {/* Client Types */}
-      <section className="py-[60px] lg:py-[80px] border-b border-border">
+      <section className="py-[53px] lg:py-[70px] border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <p className="mono-label mb-[9px]">Who We Work With</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[40px]">
@@ -241,7 +241,7 @@ const Services = () => {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="scroll-mt-20 py-[60px] lg:py-[80px] bg-secondary">
+      <section id="contact" className="scroll-mt-20 py-[53px] lg:py-[70px] bg-secondary">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
           <div className="max-w-2xl mx-auto">
             <p className="mono-label mb-[15px] text-center">Contact</p>

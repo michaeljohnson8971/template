@@ -44,7 +44,7 @@ const Home = () => {
           />
         </div>
         {/* Right: Content */}
-        <div className="w-full lg:w-1/2 flex flex-col justify-center px-8 lg:px-20 py-32 lg:py-0">
+        <div className="w-full lg:w-1/2 flex flex-col justify-center px-8 lg:px-20 py-[112px] lg:py-0">
           <div className="max-w-lg">
             <p className="mono-label mb-8 animate-fade-up">Economic Development Consultancy</p>
             <h1 className="font-display text-4xl md:text-5xl lg:text-[3.2rem] text-foreground leading-[1.15] animate-fade-up animation-delay-200 text-balance">
@@ -81,9 +81,9 @@ const Home = () => {
       </section>
 
       {/* Selected Experience */}
-      <section className="py-24 lg:py-32 border-t border-border">
+      <section className="py-[84px] lg:py-[112px] border-t border-border">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-20">
+          <div className="flex items-end justify-between mb-[70px]">
             <div>
               <p className="mono-label mb-4">Applied Experience</p>
               <h2 className="font-display text-3xl md:text-4xl text-foreground">
@@ -125,7 +125,7 @@ const Home = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-32 lg:py-40 bg-primary border-t border-border">
+      <section className="py-[112px] lg:py-[140px] bg-primary border-t border-border">
         <div className="container mx-auto px-6 lg:px-8 text-center max-w-2xl">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-8">
             Let's Connect

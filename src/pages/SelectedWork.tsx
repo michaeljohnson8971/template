@@ -91,10 +91,10 @@ const SelectedWork = () => {
   }, [location]);
 
   return (
-    <main className="pt-20">
+    <main className="pt-[70px]">
       {/* Hero */}
       <section className="border-b border-border">
-        <div className="container mx-auto px-6 lg:px-8 py-24 lg:py-32">
+        <div className="container mx-auto px-6 lg:px-8 py-[84px] lg:py-[112px]">
           <div className="max-w-2xl">
             <p className="mono-label mb-6">Portfolio</p>
             <h1 className="font-display text-4xl md:text-5xl text-foreground leading-tight mb-6">
@@ -108,14 +108,14 @@ const SelectedWork = () => {
       </section>
 
       {/* Projects */}
-      <section className="py-24 lg:py-32">
+      <section className="py-[84px] lg:py-[112px]">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="space-y-0">
             {projects.map((project, i) => (
               <div
                 id={project.slug}
                 key={project.slug}
-                className="border-t border-border py-16 scroll-mt-32"
+                className="border-t border-border py-[56px] scroll-mt-32"
               >
                 <div className="grid lg:grid-cols-12 gap-12">
                   {/* Left column */}
@@ -156,7 +156,7 @@ const SelectedWork = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-32 lg:py-40 bg-primary border-t border-border">
+      <section className="py-[112px] lg:py-[140px] bg-primary border-t border-border">
         <div className="container mx-auto px-6 lg:px-8 text-center max-w-2xl">
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-6">
             Interested in Working Together?

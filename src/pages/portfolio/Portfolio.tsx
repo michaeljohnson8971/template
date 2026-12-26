@@ -174,9 +174,9 @@ const slugify = (value: string) =>
 
 const Portfolio = () => {
   return (
-    <main className="pt-20">
+    <main className="pt-[70px]">
       {/* Hero */}
-      <section className="relative py-28 lg:py-36 bg-secondary">
+      <section className="relative py-[98px] lg:py-[127px] bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="mono-label mb-5">
@@ -209,7 +209,7 @@ const Portfolio = () => {
       </section>
 
       {/* Projects */}
-      <section className="py-20 lg:py-28">
+      <section className="py-[70px] lg:py-[98px]">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="space-y-20">
             {projects.map((project, i) => (
@@ -263,7 +263,7 @@ const Portfolio = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-28 lg:py-36 bg-primary">
+      <section className="py-[98px] lg:py-[127px] bg-primary">
         <div className="container mx-auto px-6 lg:px-8 text-center max-w-3xl">
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-6">
             Interested in Working Together?

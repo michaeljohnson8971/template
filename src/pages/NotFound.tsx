@@ -10,7 +10,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <main className="pt-20 min-h-screen flex items-center justify-center bg-secondary">
+    <main className="pt-[70px] min-h-screen flex items-center justify-center bg-secondary">
       <div className="text-center px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-5">Page Not Found</p>
         <h1 className="font-display text-7xl md:text-9xl text-foreground/8 mb-4">404</h1>

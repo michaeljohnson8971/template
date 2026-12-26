@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background py-20">
+    <footer className="bg-foreground text-background py-[70px]">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
@@ -43,7 +43,7 @@ const Footer = () => {
             </a>
           </div>
         </div>
-        <div className="mt-20 pt-8 border-t border-background/10">
+        <div className="mt-[70px] pt-7 border-t border-background/10">
           <p className="text-xs text-background/20 font-mono tracking-wide">
             © {new Date().getFullYear()} DABL Studio. All rights reserved.
           </p>

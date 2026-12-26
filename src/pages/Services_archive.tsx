@@ -111,12 +111,12 @@ const Services = () => {
   const labelClasses = "block text-xs font-mono uppercase tracking-[0.15em] text-muted-foreground mb-2";
 
   return (
-    <main className="pt-20">
+    <main className="pt-[70px]">
       {/* Hero */}
       <section className="border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-0">
-            <div className="py-20 lg:py-32 lg:pr-16">
+            <div className="py-[70px] lg:py-[112px] lg:pr-16">
               <p className="mono-label mb-6">Work & Services</p>
               <h1 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-6">
                 How We Work
@@ -137,7 +137,7 @@ const Services = () => {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-24 lg:py-32 border-b border-border">
+      <section id="services" className="py-[84px] lg:py-[112px] border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <p className="mono-label mb-4">Consulting Services</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-16">
@@ -163,7 +163,7 @@ const Services = () => {
       </section>
 
       {/* Engagement Models */}
-      <section className="py-24 lg:py-32 bg-secondary border-b border-border">
+      <section className="py-[84px] lg:py-[112px] bg-secondary border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <p className="mono-label mb-4 text-center">Engagement</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-6">
@@ -185,7 +185,7 @@ const Services = () => {
       </section>
 
       {/* Methodology */}
-      <section className="py-24 lg:py-32 bg-primary border-b border-border">
+      <section className="py-[84px] lg:py-[112px] bg-primary border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary-foreground/40 mb-4">Approach</p>
           <h2 className="font-display text-2xl md:text-3xl text-primary-foreground mb-16">
@@ -206,7 +206,7 @@ const Services = () => {
       </section>
 
       {/* Client Types */}
-      <section className="py-24 lg:py-32 border-b border-border">
+      <section className="py-[84px] lg:py-[112px] border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <p className="mono-label mb-4">Who We Work With</p>
           <h2 className="font-display text-2xl md:text-3xl text-foreground mb-16">
@@ -241,7 +241,7 @@ const Services = () => {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-24 lg:py-32 bg-secondary">
+      <section id="contact" className="py-[84px] lg:py-[112px] bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-2xl mx-auto">
             <p className="mono-label mb-6 text-center">Contact</p>

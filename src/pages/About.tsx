@@ -58,10 +58,10 @@ const values = [
 
 const About = () => {
   return (
-    <main className="pt-20">
+    <main className="pt-[70px]">
       {/* Hero — asymmetric split */}
       <section className="min-h-[70vh] flex items-center border-b border-border">
-        <div className="container mx-auto px-6 lg:px-8 py-24 lg:py-32">
+        <div className="container mx-auto px-6 lg:px-8 py-[84px] lg:py-[112px]">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="mono-label mb-6">About</p>
@@ -70,19 +70,21 @@ const About = () => {
               </h1>
               <div className="space-y-6 text-muted-foreground text-base leading-relaxed max-w-md">
                 <p>
-                  Michael Johnson founded DABL_STUDIO to bring strategic
-                  clarity, human centeredness and data-driven insight to
-                  community economic development challenges.&nbsp;
+                  Michael Johnson founded DABL_STUDIO to help public, private,
+                  and nonprofit organizations turn complex infrastructure,
+                  real estate, energy, and economic development challenges into
+                  fundable, community-centered projects.
                 </p>
                 <p>
-                  His decade of experience spans federal, municipal, nonprofit,
-                  higher education, advocacy and consulting. Michael currently
-                  serves as the Quinlan Social Impact Initiative Manager at
-                  Loyola University Chicago, where he leads initiative that
-                  strengthen Chicago's small business ecosystem and economic
-                  development organizations. Previously, Michael served as a
-                  City Hall Fellow with the Bloomberg Center for Cities in
-                  Buffalo, New York, and as a policy consultant with PolicyLink.
+                  His work combines project origination, investment strategy,
+                  public finance, and financial modeling with economic,
+                  geospatial, and policy analysis. Michael has advised municipal
+                  executives, federal agencies, universities, financial
+                  institutions, developers, and community organizations, and has
+                  led public-sector, housing, clean energy, and small-business
+                  initiatives. His experience also includes managing a $1.5
+                  million community development portfolio and coalitions of more
+                  than 200 stakeholders across 30 organizations.
                 </p>
               </div>
             </div>
@@ -96,7 +98,7 @@ const About = () => {
       </section>
 
       {/* Bio Section */}
-      <section className="py-24 lg:py-32">
+      <section className="py-[84px] lg:py-[112px]">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-16">
             <div className="lg:col-span-4">
@@ -135,10 +137,10 @@ const About = () => {
       </section>
 
       {/* Credentials */}
-      <section className="py-24 lg:py-32 bg-secondary border-t border-b border-border">
+      <section className="py-[84px] lg:py-[112px] bg-secondary border-t border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <p className="mono-label mb-4 text-center">Background</p>
-          <h2 className="font-display text-3xl md:text-4xl text-foreground text-center mb-20">
+          <h2 className="font-display text-3xl md:text-4xl text-foreground text-center mb-[70px]">
             Credentials & Experience
           </h2>
           <div className="grid md:grid-cols-3 gap-12">
@@ -167,7 +169,7 @@ const About = () => {
 
 
       {/* CTA */}
-      <section className="py-32 lg:py-40 bg-primary border-t border-border">
+      <section className="py-[112px] lg:py-[140px] bg-primary border-t border-border">
         <div className="container mx-auto px-6 lg:px-8 text-center max-w-2xl">
           <h2 className="font-display text-3xl md:text-4xl text-primary-foreground mb-6">
             Let's Build Something Together
