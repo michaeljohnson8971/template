@@ -4,14 +4,14 @@ import heroCityscape from "@/assets/hero-cityscape.jpg";
 
 const experiences = [
   {
-    portfolioSlug: "citywide-small-business-support-digital-services-initiative",
-    title: "Chicago Small Business Ecosystem & Citywide Dashboard",
-    description: "Led Chicago small-business ecosystem and corridor initiatives, directing research that informed a citywide business dashboard and coordinated partners across sectors.",
-  },
-  {
     portfolioSlug: "climate-adaptation-finance-green-industrial-policy",
     title: "Climate Financing & Capital Strategy Research",
     description: "Conducted climate-finance research and advisory for New England public-sector work, examining municipal financing constraints and translating research into investment and industrial-policy recommendations.",
+  },
+  {
+    portfolioSlug: "citywide-small-business-support-digital-services-initiative",
+    title: "Chicago Small Business Ecosystem & Citywide Dashboard",
+    description: "Led Chicago small-business ecosystem and corridor initiatives, directing research that informed a citywide business dashboard and coordinated partners across sectors.",
   },
   {
     portfolioSlug: "buffalo-mayor-s-office-wealth-building-initiative",
