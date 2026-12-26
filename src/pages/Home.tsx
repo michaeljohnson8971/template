@@ -62,7 +62,7 @@ const Home = () => {
                 <ArrowRight size={14} strokeWidth={1.5} />
               </Link>
               <Link
-                to="/services"
+                to="/services#services"
                 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors"
               >
                 View Services
