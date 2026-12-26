@@ -137,18 +137,18 @@ const Services = () => {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-[53px] lg:py-[70px] border-b border-border">
+      <section id="services" className="py-[43px] lg:py-[57px] border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
-          <p className="mono-label mb-[9px]">Consulting Services</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[40px]">
+          <p className="mono-label mb-[7px]">Consulting Services</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground mb-[32px]">
             Core Capabilities
           </h2>
-          <div className="grid md:grid-cols-2 gap-x-[48px] gap-y-[30px]">
+          <div className="grid md:grid-cols-2 gap-x-[48px] gap-y-[27px]">
             {services.map((service, i) => (
-              <div key={service.title} className="border-t border-border pt-[20px]">
+              <div key={service.title} className="border-t border-border pt-[18px]">
                 <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-lg text-foreground mt-[9px] mb-[9px]">{service.title}</h3>
-                <ul className="space-y-[5px]">
+                <h3 className="font-display text-lg text-foreground mt-[8px] mb-[8px]">{service.title}</h3>
+                <ul className="space-y-[4.5px]">
                   {service.items.map((item) => (
                     <li key={item} className="text-muted-foreground text-sm flex items-start gap-[10px]">
                       <span className="w-4 h-px bg-foreground/30 mt-2.5 shrink-0" />
@@ -163,21 +163,18 @@ const Services = () => {
       </section>
 
       {/* Engagement Models */}
-      <section className="py-[53px] lg:py-[70px] bg-secondary border-b border-border">
+      <section className="py-[35px] lg:py-[47px] bg-secondary border-b border-border">
         <div className="container mx-auto px-[20px] lg:px-[27px]">
-          <p className="mono-label mb-[9px] text-center">Engagement</p>
-          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-[15px]">
+          <p className="mono-label mb-[6px] text-center">Engagement</p>
+          <h2 className="font-display text-2xl md:text-3xl text-foreground text-center mb-[24px]">
             How We Can Work Together
           </h2>
-          <p className="text-muted-foreground text-sm text-center max-w-lg mx-auto mb-[40px]">
-            Engagements are tailored to the decision, delivery needs, and scope of each project.
-          </p>
-          <div className="grid md:grid-cols-3 gap-x-[36px] gap-y-[30px]">
+          <div className="grid md:grid-cols-3 gap-x-[36px] gap-y-[24px]">
             {engagementModels.map((model, i) => (
-              <div key={model.title} className="border-t border-border pt-[20px] text-center">
+              <div key={model.title} className="border-t border-border pt-[12px] text-center">
                 <span className="mono-label">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-lg text-foreground mt-[9px] mb-[9px]">{model.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{model.description}</p>
+                <h3 className="font-display text-lg text-foreground mt-[6px] mb-[6px]">{model.title}</h3>
+                <p className="text-muted-foreground text-sm leading-snug">{model.description}</p>
               </div>
             ))}
           </div>
