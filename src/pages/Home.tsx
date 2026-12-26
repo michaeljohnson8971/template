@@ -29,27 +29,27 @@ const experiences = [
   {
     slug: "small-business-ecosystem-dashboard",
     title: "Chicago Small Business Ecosystem & Citywide Dashboard",
-    description: "Senior leader for institution-wide economic development and planning initiatives supporting Chicago-area commercial corridors and neighborhood business districts. Directed cross-functional research teams producing quantitative and qualitative analysis on business support ecosystems, macroeconomic indicators, and commercial corridor trends.",
+    description: "Led Chicago small-business ecosystem and corridor initiatives, directing research that informed a citywide business dashboard and coordinated partners across sectors.",
   },
   {
     slug: "climate-financing-new-england",
     title: "Climate Financing & Capital Strategy Research",
-    description: "Founded public sector consulting firm supporting fiscally constrained municipalities in implementing equity-centered climate adaptation, economic development, and infrastructure projects. Conducted qualitative and quantitative research on current climate financing efforts across New England, including interviews with state and local leadership and analysis of fiscal policy and capital flows from public budgets.",
+    description: "Conducted climate-finance research and advisory for New England public-sector work, examining municipal financing constraints and translating research into investment and industrial-policy recommendations.",
   },
   {
     slug: "buffalo-wealth-inequality-strategy",
-    title: "Citywide Wealth Inequality & Economic Resilience Agenda",
-    description: "Served in a senior advisory and management role within the Mayor's Office as a City Hall Fellow, providing leadership on a citywide planning and policy agenda addressing wealth inequality and economic resilience. Led cross-departmental strategies integrating land use, workforce development, infrastructure investment, and sustainability priorities.",
+    title: "Buffalo Citywide Wealth-Building & Economic Resilience Initiative",
+    description: "Advised Buffalo's mayoral office on a citywide agenda to address wealth inequality, coordinating cross-department planning and advancing wealth-building policy and pilot initiatives.",
   },
   {
     slug: "just-transition-policy-analysis",
     title: "Just Transition & Green Industrial Policy Analysis",
-    description: "Conducted a national landscape analysis of labor and economic policies related to energy transition as an independent policy consultant, compiling case studies of firms leading on just transition and green industrial policy.",
+    description: "Conducted a national landscape analysis of labor and economic policies related to the green transition, synthesizing policy, labor-market, and industry research to identify replicable models and strategic opportunities.",
   },
   {
     slug: "englewood-neighborhood-investment-plan",
-    title: "Five-Year Neighborhood Development \u00a0Plan",
-    description: "Held overall management responsibility for neighborhood-scale planning and community development initiatives funded through public and philanthropic sources, directing a $1.5M portfolio with oversight of budgeting, compliance, and reporting.",
+    title: "Englewood Neighborhood Investment & Development Plan",
+    description: "Managed a $1.5M neighborhood development portfolio and cross-sector partnerships, updating a five-year plan and aligning public and philanthropic investment around community priorities.",
   },
 ];
 
